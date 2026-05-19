@@ -1,14 +1,9 @@
-%                     $Id: MoneyControl.tex,v 1.30 2010/06/09 19:01:38 claudius Exp $
-%             Version: $Revision: 1.30 $
-%   Last Updated: $Date: 2010/06/09 19:01:38 $
-%      Updated By: $Author: claudius $
-
 \input{Formate} %Formatdatei laden
 
 
 %Header und Footer definieren
 %\fancyfoot[EL]{Stand: 19.05.2026}% gerade Seiten, links 
-%\fancyfoot[EC]{MoneyControl@ClaSai.de}% gerade Seiten, mitte 
+%\fancyfoot[EC]{MoneyControl@moneycontrol-desktop.de}% gerade Seiten, mitte 
 %\fancyfoot[ER]{Seite \thepage{ }von \pageref{LastPage}}% gerade Seiten, rechts 
 \fancyhead[OC]{\href{http://www.moneycontrol-desktop.de}{MoneyControl 6.0.0}}% ungerade Seiten, mitte 
 \fancyfoot[OL]{Stand: \today}% ungerade Seiten, links 
@@ -29,18 +24,15 @@
 \end{center}
 \vspace*{15mm}
 
-\centerline {\includegraphics{Bilder/MCmitReg.jpg}}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.8\textheight,
+	keepaspectratio
+	]{Bilder/MC_registriert.png}
+\end{center}
 \vspace*{15mm}
 
-\textbf{{\LARGE Vorwort}}
-\vspace*{5mm}
-
-In den vergangenen Jahren konnte man z.B. mit Profit97\textsuperscript{\textregistered} 
-die Finanzen verwalten. Da aber dieses Programm seit einigen 
-Jahren nicht mehr weiterentwickelt wird, und gleichzeitig der 
-Wechsel zu MacOS X bevorstand, war ich auf der Suche nach einer 
-Alternative. So entstand MoneyControl. MoneyControl soll Ihnen 
-helfen Ihre Finanzen übersichtlich zu verwalten. Viel Spaß damit.
 
 
 \newpage
@@ -49,261 +41,268 @@ helfen Ihre Finanzen übersichtlich zu verwalten. Viel Spaß damit.
 \tableofcontents
 
 \newpage
+
+
+\section{Einführung}
+
+Willkommen bei MoneyControl.
+
+MoneyControl ist eine lokale Finanzverwaltung für macOS zur übersichtlichen Verwaltung persönlicher Finanzen. Die Anwendung unterstützt unter anderem Konten, Buchungen, Daueraufträge, Auswertungen, Wertpapierdepots sowie umfangreiche Analyse- und Reportingfunktionen.
+
+Ein besonderer Schwerpunkt liegt auf einer transparenten Datenhaltung und einer klar nachvollziehbaren Buchungslogik. Alle Daten werden lokal auf dem eigenen System gespeichert. Dadurch behalten Sie jederzeit die Kontrolle über Ihre persönlichen Finanzdaten.
+
+Dieses Handbuch unterstützt Sie beim Einstieg in MoneyControl und erläutert die wichtigsten Funktionen und Arbeitsabläufe der Anwendung.
+
+
 \section{Schnellstart}
-Wenn Sie das Programm auf einer Festplatte mit HFS+ installiert 
-haben, indem sie einfach den Ordner MoneyControl an die gewünschte 
-Stelle kopieren, starten Sie einfach das Programm mit einem Doppelklick 
-auf das ProgrammIcon. Danach brauchen Sie nur über das Menü ''Ablage - Neu'' (oder Apfel-N) am Besten im Ordner ''Daten'' eine neue Datenbank anlegen. 
-Danach wird automatisch das Fenster ''Allgemeine Einstellungen'' 
-angezeigt. Lassen Sie sich davon nicht beeindrucken sondern gehen 
-gleich auf den Menüpunkt ''Ablage - Import -  Datenbank Import'' und wählen im Ordner 
-''Daten'' eine der beiden Möglichkeiten (StartDatei oder Beispieldatei liegt in einer EUR und einer SFR Version vor) 
-und füllen damit die Datenbank. Danach können Sie die von 
-Ihnen gewünschten Einstellungen vornehmen und mit der Arbeit oder dem Testen 
-beginnen.
 
-\section{Programmbeschreibung}
-MoneyControl besteht aus folgenden Bestandteilen:
+Nach dem ersten Start von MoneyControl können Sie sofort mit der Einrichtung Ihrer persönlichen Finanzverwaltung beginnen.
 
-\subsection{Voreinstellungen}
-Diese sollen Ihnen helfen das Programm nach Ihrem Geschmack einzurichten.
+\begin{enumerate}
+	\item Neue Datenbank anlegen
+	\begin{compactitem}
+		\item[-] Starten Sie MoneyControl.
+		\item[-] Wählen Sie im Menü ``Ablage - Neu''.
+		\item[-] Legen Sie eine neue Arbeitsdatenbank an.
+	\end{compactitem}
+	
+	\item Grundeinstellungen prüfen
+	\begin{compactitem}
+		\item[-] Nach der Erstellung der Datenbank werden die allgemeinen Einstellungen geöffnet.
+		\item[-] Überprüfen Sie insbesondere die gewünschte Basiswährung und persönliche Vorgaben.
+	\end{compactitem}
+	
+	\item Erste Konten anlegen
+	\begin{compactitem}
+		\item[-] Legen Sie Ihre wichtigsten Konten an, z.B. Girokonto, Kreditkarte oder Geldbeutel.
+		\item[-] Optional können Kontogruppen verwendet werden, um Konten thematisch zu organisieren.
+	\end{compactitem}
+	
+	\item Erste Buchungen erfassen
+	\begin{compactitem}
+		\item[-] Erfassen Sie Einnahmen, Ausgaben oder Umbuchungen zwischen Ihren Konten.
+		\item[-] Nutzen Sie Kategorien zur späteren Auswertung Ihrer Finanzen.
+	\end{compactitem}
+	
+	\item Auswertungen und Analysen verwenden
+	\begin{compactitem}
+		\item[-] MoneyControl stellt verschiedene Analyse- und Auswertungsfunktionen bereit.
+		\item[-] Damit erhalten Sie einen schnellen Überblick über Einnahmen, Ausgaben und Vermögensentwicklung.
+	\end{compactitem}
+\end{enumerate}
 
-\subsection{Arbeitsdatenbank}
-Hier können Sie Ihre Daten bzw. die weiterer Personen ablegen. 
-Die Arbeitsdatenbanken sollten sich immer im Verzeichnis ''Daten'' 
-in dem Ordner befinden in dem sich die Programmdatei befindet.
+Für einen schnellen Einstieg empfiehlt es sich, zunächst einige Testbuchungen anzulegen und die grundlegende Buchungslogik von MoneyControl kennenzulernen.
 
-\subsection{Das Programm}
-MoneyControl fragt bei der Neuanlage einer Datenbank ab, welche Währung benutzt werden soll. Sie können aber 
-jederzeit die Währung manuell wechseln. Sollten bis dahin schon 
-Buchungen vorhanden sein, können Umrechnungen, -- die das Programm 
-automatisch erledigt -- etwas Zeit in Anspruch nehmen. Das direkte 
-Eingreifen in die Arbeitsdateien wird nicht empfohlen, da das 
-sonst zu Problemen bei der Vorbereitung und Verarbeitung von MoneyControl führen 
-kann. Sollte man mit einer anderen Währung als EUR arbeiten 
-möchten, dann bitte als Umrechnungsfaktor einfach eine 1 eingeben.
-
-Mitgeliefert werden eine BeispielDatei und eine StartDatei. Beides 
-sind Textdateien die in eine MoneyControl-Datenbank importiert 
-werden können. Die BeispielDatei ist mit ca. 2500 Buchungen 
-gefüllt und wird Ihnen einen Einblick in den Funktionsumfang 
-und die Performance des Programms geben. Die StartDatei soll 
-Ihnen bei Ihren persönlichen Einstellungen (Kategorien, Kategoriegruppen, 
-Konten) helfen, und hält zu diesem Zweck einige Voreinstellungen 
-für Sie bereit. Natürlich können Sie auch jederzeit eine 
-komplett neue Datenbank (=leer) erstellen.
-
-\newpage
 
 \section{Grundlagen der Buchungslogik in MoneyControl}
+
 \subsection{Einführung}
-Die interne Buchungslogik in MoneyControl würde ich mit dem Begriff ''Doppelte
-Buchführung'' beschreiben. In wieweit dieser Begriff wirklich die Buchungslogik
-in MoneyControl richtig beschreibt, kann ich nicht sagen und werde deshalb anhand von
-Beispielen versuchen die Buchungslogik in MoneyControl verständlich zu machen.
 
-Als einfaches Beispiel möchte ich den Kauf eines Brotes verwenden. Um ein Brot
-kaufen zu können, muss dem Bäcker Geld gegeben werden und davor muss das Geld
-erst einmal irgendwoher kommen. Das Geld hat also, bis zu dem Zeitpunkt wo es
-ausgegeben wird schon einen Weg hinter sich, der lückenlos in
-MoneyControl abgebildet wird. Jede Geldbewegung hat aus diesem Grund eine
-Herkunft und ein Ziel. Die Herkunft und das Ziel werden durch Konten abgebildet.
-Solange es sich um ''meine'' Konten handelt, werden diese als ''Eigenkonten''
-bezeichnet. Beispiele für Eigenkonten sind Girokonten, Sparbücher, Kreditkonten,
-Kreditkarten, Geldbeutel, Bausparverträge etc. Da Geld den Eigenkonten zugeführt
-wird, z.B. durch Gehalt, Rente, Zinsen etc, und durch die Ausgabe von Geld
-wieder weg genommen wird, werden für alle Bewegungen die die eigenen Konten
-verlassen, ebenfalls Konten benötigt, die in MoneyControl Fremdkonten genannt
-werden. Dies muss man MoneyControl nicht explizit mitteilen, da alle Konten, die
-nicht als ''Eigenkonten'' markiert wurden automatisch Fremdkonten sind.
-MoneyControl legt automatisch einige Fremdkonten an (z.B. das Konto
-''Sonstiges''). Darüber hinaus kann man anlegen, was man nach eigenen
-Vorstellungen unbedingt benötigt. Ich habe z.B. ein extra Fremdkonto für meinen
-Arbeitgeber und für das Finanzamt angelegt. Für die Funktionalität und die
-Bedienung von MoneyControl ist dies aber nicht notwendig, sondern liegt im
-Ermessen und dem Wunsch des Anwenders.
+Die interne Buchungslogik von MoneyControl basiert auf dem Prinzip, dass jede Geldbewegung eine Herkunft und ein Ziel besitzt. Dadurch lassen sich finanzielle Vorgänge vollständig und nachvollziehbar abbilden.
 
-Kommen wir zurück zum Kauf eines Brotes. Um das Brot kaufen zu können sind z.B.
-folgende Schritte notwendig:
+Die Grundlage hierfür bilden Konten. MoneyControl unterscheidet dabei zwischen Eigenkonten und Fremdkonten.
+
 \begin{compactitem}
-\item[-] Gehalt kommt aufs Girokonto
-\item[-] Geld wird vom Girokonto abgehoben
-\item[-] Mit Geld aus dem Geldbeutel wird Brot bezahlt
-\end{compactitem} 
+	\item[-] Eigenkonten repräsentieren eigene Geldbestände, z.B. Girokonten, Sparkonten, Kreditkarten, Geldbeutel, Depots oder Kreditkonten.
+	\item[-] Fremdkonten repräsentieren externe Geldflüsse, z.B. Arbeitgeber, Händler, Banken, Versicherungen oder allgemeine Gegenkonten.
+\end{compactitem}
 
-Dies führt zu folgenden Buchungen im Buchungsfenster:
+Alle Geldbewegungen werden in MoneyControl als Buchungen zwischen zwei Konten dargestellt. Dadurch bleibt jederzeit nachvollziehbar, woher Geld kommt und wohin es fließt.
+
+MoneyControl legt automatisch einige allgemeine Fremdkonten an, beispielsweise das Konto ``Sonstiges''. Darüber hinaus können beliebige weitere Fremdkonten angelegt werden, z.B. für Arbeitgeber, Finanzämter oder bestimmte Vertragspartner.
+
+Umbuchungen zwischen Eigenkonten müssen dabei nur einmal erfasst werden. Die Gegenbewegung wird intern automatisch berücksichtigt.
+
+
+\subsection{Beispiel: Kauf eines Brotes}
+
+Ein einfaches Beispiel verdeutlicht die Buchungslogik.
+
+Damit ein Brot gekauft werden kann, muss zunächst Geld vorhanden sein. Dieses Geld gelangt beispielsweise durch ein Gehalt auf das Girokonto und wird anschließend teilweise als Bargeld entnommen.
+
+Der Vorgang könnte aus folgenden Schritten bestehen:
+
+\begin{compactitem}
+	\item[-] Gehalt wird auf das Girokonto überwiesen
+	\item[-] Bargeld wird vom Girokonto abgehoben
+	\item[-] Das Brot wird mit Bargeld bezahlt
+\end{compactitem}
+
+Dies führt zu folgenden Buchungen:
+
 \begin{enumerate}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' (oder Arbeitgeber) auswählen
-\item[-] Kategorie ''Bruttogehalt'' auswählen
-\item[-] im Feld Einzahlung 1000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem} 
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Geldbeutel'' auswählen
-\item[-] Kategorie ''Umbuchung'' auswählen
-\item[-] im Feld Auszahlung 50 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem} 
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Geldbeutel'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' auswählen
-\item[-] Kategorie ''Nahrungsmittel'' auswählen
-\item[-] im Feld Auszahlung 2,50 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem} 
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Arbeitgeber oder Sonstiges
+		\item[-] Kategorie: Gehalt
+		\item[-] Einzahlung: 1000
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Geldbeutel
+		\item[-] Kategorie: Umbuchung
+		\item[-] Auszahlung: 50
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Geldbeutel
+		\item[-] Gegenkonto: Sonstiges
+		\item[-] Kategorie: Nahrungsmittel
+		\item[-] Auszahlung: 2,50
+	\end{compactitem}
+	
 \end{enumerate}
 
-Gebucht wurde nun folgendes
-\begin{enumerate} 
-\item Buchung: Sonstiges an Girokonto 1000
-\item Buchung: Girokonto an Geldbeutel 50
-\item Buchung: Geldbeutel an Sonstiges 2,50
+Intern ergeben sich daraus folgende Geldbewegungen:
+
+\begin{enumerate}
+	\item Sonstiges an Girokonto 1000
+	\item Girokonto an Geldbeutel 50
+	\item Geldbeutel an Sonstiges 2,50
 \end{enumerate}
-Natürlich hätte oben die 2. Buchung auch wie folgt aussehen können:
-\begin{compactitem} 
-\item[-] ''Geldbeutel'' auswählen
-\item[-] Gegenkonto ''Girokonto'' auswählen
-\item[-] Kategorie ''Umbuchung'' auswählen
-\item[-] im Feld Einzahlung 50 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem} 
 
-An den internen Buchungssätzen hätte nichts geändert. Wie man sehen
-kann, sind Bewegungen unter Eigenkonten immer unter beiden Konten erfassbar und
-auch unter beiden Konten sichtbar. Den Geldtransfer vom Girokonto zum
-Geldbeutel muss man also nicht beim Girokonto und beim Geldbeutel erfassen,
-sondern nur einmal entweder beim Girokonto oder beim Geldbeutel.
+Die Umbuchung zwischen Girokonto und Geldbeutel kann alternativ auch aus Sicht des Geldbeutels erfasst werden. Die interne Buchungslogik bleibt dabei identisch.
 
-Da die Konten in MoneyControl die Grundpfeiler darstellen, sollte die Neuanlage
-auch mit Bedacht gewählt werden. Eine Löschung eines Kontos ist immer mit
-Problemen verbunden und sollte nach Möglichkeit nicht durchgeführt werden,
-sobald Buchungen auf diesem Konto vorhanden sind. Auch die Umwidmung von
-''Eigenkonten'' zu ''Fremdkonten'' ist nicht zu empfehlen, da Buchungen von
-''Fremdkonten'' zu ''Fremdkonten'' für MoneyControl nicht relevant sind und einer
-Datenbankbereinigung zum Opfer fallen könnten. Wird dann das/ein ''Fremdkonto''
-zum ''Eigenkonto'' dürfte mit grosser Wahrscheinlichkeit einiges nicht mehr
-stimmen und zusammen passen. Aus diesem Grund hier bitte sehr vorsichtig und mit
-Bedacht vorgehen. Ich selber habe z.B. ein altes Girokonto einfach still gelegt
-und es ist in MoneyControl als Konto mit dem Kontostand 0. Sollte ich wieder ein
-weiteres Girokonto benötigen, würde ich z.B. dieses stillgelegte Konto wieder
-reaktivieren oder aus Gründen der ''Sauberkeit'' einfach ein Neues anlegen.  Kontogruppen zu definieren und Konten darunter zusammen zu fassen,
-gibt die Möglichkeit Konten zu Kategorisieren. Meine alten Konten sind z.B.
-alle in einer Kontogruppe ''Altkonten'' zusammen gefasst.
 
-\newpage
+\subsection{Konten und Kontogruppen}
+
+Da Konten die Grundlage der gesamten Finanzverwaltung darstellen, empfiehlt es sich, diese mit Bedacht anzulegen und sinnvoll zu strukturieren.
+
+Bereits vorhandene Buchungen sind direkt mit den verwendeten Konten verknüpft. Änderungen an bestehenden Konten oder deren Typen sollten daher vorsichtig durchgeführt werden.
+
+Für eine bessere Übersicht können Kontogruppen verwendet werden. Dadurch lassen sich beispielsweise aktive Konten, alte Konten oder bestimmte Themenbereiche übersichtlich organisieren.
+
+
 \subsection{Beispiel: Kauf eines Autos}
-folgende Schritte sind notwendig:
-\begin{compactitem} 
-\item[-] Gehalt kommt aufs Girokonto (mehrfach)
-\item[-] Geld wird vom Girokonto auf Sparbuch transferiert (mehrfach)
-\item[-] Geld wird von Sparbuch auf Girokonto transferiert
-\item[-] Geld wird von Girokonto zum Autohändler überwiesen
+
+Größere Anschaffungen bestehen häufig aus mehreren Geldbewegungen.
+
+Beim Kauf eines Autos könnten beispielsweise folgende Schritte notwendig sein:
+
+\begin{compactitem}
+	\item[-] Gehalt wird mehrfach auf das Girokonto überwiesen
+	\item[-] Geld wird regelmäßig vom Girokonto auf ein Sparkonto übertragen
+	\item[-] Geld wird vom Sparkonto zurück auf das Girokonto transferiert
+	\item[-] Das Geld wird an den Autohändler überwiesen
 \end{compactitem}
 
-Dies führt zu folgenden Buchungen im Buchungsfenster:
+Dies führt zu folgenden Buchungen:
+
 \begin{enumerate}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' (oder Arbeitgeber) auswählen
-\item[-] Kategorie ''Bruttogehalt'' auswählen
-\item[-] im Feld Einzahlung 2000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Sparbuch'' auswählen
-\item[-] Kategorie ''Sparen'' auswählen
-\item[-] im Feld Auszahlung 500 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Sparbuch'' auswählen
-\item[-] Gegenkonto ''Girokonto'' auswählen
-\item[-] Kategorie ''KapitalEntnahme'' auswählen
-\item[-] im Feld Auszahlung 15000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' auswählen
-\item[-] Kategorie ''Auto Allgemein'' auswählen
-\item[-] im Feld Auszahlung 15000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Arbeitgeber oder Sonstiges
+		\item[-] Kategorie: Gehalt
+		\item[-] Einzahlung: 2000
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Sparkonto
+		\item[-] Kategorie: Sparen
+		\item[-] Auszahlung: 500
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Sparkonto
+		\item[-] Gegenkonto: Girokonto
+		\item[-] Kategorie: Kapitalentnahme
+		\item[-] Auszahlung: 15000
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Sonstiges
+		\item[-] Kategorie: Auto
+		\item[-] Auszahlung: 15000
+	\end{compactitem}
+	
 \end{enumerate}
 
-Buchung 1 und 2 wird möglicherweise mehrfach ausgeführt z.B. über einen
-Dauerauftrag oder ein Buchungsmakro. Die notwendigen Hilfsmittel und Tools sind
-in MoneyControl vorhanden und werden später beschrieben.
+Wiederkehrende Buchungen können dabei beispielsweise über Daueraufträge oder Buchungsvorlagen unterstützt werden.
 
-\newpage
+
 \subsection{Beispiel: Kauf eines Autos auf Kredit}
-folgende Schritte sind notwendig:
-\begin{compactitem} 
-\item[-] Geld wird von Kreditkonto auf Girokonto transferiert
-\item[-] Geld wird vom Girokonto zum Autohändler überwiesen
-\item[-] Zins \& Tilgung wird vom Girokonto zum Kreditkonto transferiert
-\item[-] Zins wird vom Kreditkonto an Kreditgeber überwiesen
+
+Auch Kreditfinanzierungen lassen sich mit der Buchungslogik von MoneyControl nachvollziehbar abbilden.
+
+Ein möglicher Ablauf könnte wie folgt aussehen:
+
+\begin{compactitem}
+	\item[-] Der Kreditbetrag wird auf das Girokonto übertragen
+	\item[-] Das Fahrzeug wird bezahlt
+	\item[-] Die Kreditrate wird regelmäßig zurückgezahlt
+	\item[-] Zinszahlungen werden separat erfasst
 \end{compactitem}
 
-Dies führt zu folgenden Buchungen im Buchungsfenster:
+Dies führt zu folgenden Buchungen:
+
 \begin{enumerate}
-\item  Buchung
-\begin{compactitem} 
-\item[-] ''Kreditkonto'' auswählen
-\item[-] Gegenkonto ''Girokonto'' auswählen
-\item[-] Kategorie ''KapitalEntnahme'' (oder Umbuchung) auswählen
-\item[-] im Feld Auszahlung 12000 eintragen (Kreditkonto hat am Anfang den Kontostand
-0 und danach den Kontostand -12000 und wird mit zunehmender Tilgung wieder auf
-0 gebracht)
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' auswählen
-\item[-] Kategorie ''Auto Allgemein'' auswählen
-\item[-] im Feld Auszahlung 15000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Girokonto'' auswählen
-\item[-] Gegenkonto ''Kreditkonto'' auswählen
-\item[-] Kategorie ''KreditRate'' auswählen
-\item[-] im Feld Auszahlung 1200 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem}
-\item Buchung
-\begin{compactitem} 
-\item[-] ''Kreditkonto'' auswählen
-\item[-] Gegenkonto ''Sonstiges'' auswählen
-\item[-] Kategorie ''KreditZins'' auswählen
-\item[-] im Feld Auszahlung 1000 eintragen
-\item[-] Hinzufügen drücken
-\end{compactitem} 
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Kreditkonto
+		\item[-] Gegenkonto: Girokonto
+		\item[-] Kategorie: Kapitalentnahme oder Umbuchung
+		\item[-] Auszahlung: 12000
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Sonstiges
+		\item[-] Kategorie: Auto
+		\item[-] Auszahlung: 15000
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Girokonto
+		\item[-] Gegenkonto: Kreditkonto
+		\item[-] Kategorie: Kreditrate
+		\item[-] Auszahlung: 1200
+	\end{compactitem}
+	
+	\item Buchung
+	\begin{compactitem}
+		\item[-] Konto: Kreditkonto
+		\item[-] Gegenkonto: Sonstiges
+		\item[-] Kategorie: Kreditzins
+		\item[-] Auszahlung: 1000
+	\end{compactitem}
+	
 \end{enumerate}
 
-Buchung 3 und 4 wird möglicherweise/sicherlich mehrfach ausgeführt. Hier liegt z.B. ein
-Sonderfall vor. Wenn man vom Girokonto zum Kreditkonto die Kreditrate aufteilt
-in Tilgung und Zins und dann wiederum vom Kreditkonto zu Sonstiges Zins
-verwendet, dann kann dies z.B. bei Auswertungen zu sonderbaren Ergebnissen
-führen. Z.B. dass alle Zinszahlungen den Wert 0 ergeben. Genaueres hierzu ist
-weiter unten unter dem Kapitel ''Analysen - Anmerkungen'' zu finden. Im
-Zweifelsfall muss hier getesetet werden, welche Auswirkungen eine Buchung hat
-und ob dies auch die gewünschte ist. Das heisst nicht, dass die Konten falsche
-Kontostände ausweisen würden, jedoch kann es in Aufsummierungen bei Analysen zu
-unverständlichen Ergebnissen kommen.
+Bei komplexeren Finanzierungen empfiehlt es sich, die Auswirkungen einzelner Buchungen auf spätere Auswertungen und Analysen sorgfältig zu prüfen. Unterschiedliche Buchungsvarianten können zu unterschiedlichen Analyseergebnissen führen, obwohl die Kontostände selbst korrekt dargestellt werden.
+
+
+\subsection{Analysen und Auswertungen}
+
+Alle erfassten Buchungen können später mit den Analyse- und Auswertungsfunktionen von MoneyControl ausgewertet werden.
+
+Dadurch erhalten Sie beispielsweise einen Überblick über:
+
+\begin{compactitem}
+	\item[-] Einnahmen und Ausgaben
+	\item[-] Vermögensentwicklung
+	\item[-] Kontostände
+	\item[-] Kategorien und Kostenbereiche
+	\item[-] Depot- und Wertpapierentwicklungen
+\end{compactitem}
+
+Je strukturierter Konten und Kategorien aufgebaut werden, desto aussagekräftiger werden die späteren Analysen und Berichte.
+
+
 
 \newpage
 \section{Allgemeine Daten}
@@ -644,7 +643,7 @@ Wird ein Datensatz gelöscht, wird er aus der Datenbank entfernt. Alle Datensät
 
 \subsection{Verbotenes Löschen}
 \subsubsection{Weg 1}
-Wird der Button ''Löschen'' gedrückt, ershceint eine Fehlermeldung, dass der Datensatz noch referenziert/genutzt wird und nicht gelöscht werden kann. Es müssen erst alle Referenzen manuell gelöscht oder entfernt werden. Existiert keine Referenzierung, dann wird der Datensatz sofort aus der Datenbank entfernt (z.B. Wertpapiere, Depotkonten, Wertpapierarten).
+Wird der Button ''Löschen'' gedrückt, erscheint eine Fehlermeldung, dass der Datensatz noch referenziert/genutzt wird und nicht gelöscht werden kann. Es müssen erst alle Referenzen manuell gelöscht oder entfernt werden. Existiert keine Referenzierung, dann wird der Datensatz sofort aus der Datenbank entfernt (z.B. Wertpapiere, Depotkonten, Wertpapierarten).
 
 \subsubsection{Weg 2}
 Verhält sich wie Weg 1, jedoch bietet MoneyControl an den zu löschenden Wert durch einen anderen, der auszuwählen ist, zu ersetzen (z.B. Konten, Kategorien, Kategoriegruppen).
@@ -1453,7 +1452,7 @@ Dann gibt es noch ein weiteres ''Performanceproblem''. Der Konflikt zwischen meh
 
 Seit der Version 2.1.0 kann MoneyControl auch Budgets verwalten und auswerten. Sollte diese Auswertung permanent bei/nach jeder Eingabe erfolgen, würde das zu einer weiteren Performancereduktion führen. Aus diesem Grund werden Budgets nur in der Analyseansicht ausgewertet und angezeigt.
 
-Ein weiterer Performancefresser sind Programmabstürze. Natürlich treten diese hin und wieder auf, auch wenn dahinter noch nicht einmal ein Fehler in MoneyContol steckt. Solche Abstürze führen dazu, dass die Datenbank nicht sauber geschlossen wird. Bei einem erneuten Programmstart und der damit verbundenen Öffnung der Datenbankdatei werden diese ''Unsauberkeiten'' korrigiert. Dies kostet dann Zeit, sollte aber bei einem weiteren Programmstart wieder behoben sein. Sollte es, aus welchen Gründen auch immer, trotzdem zu Ungereimtheiten in den Daten kommen, dann ist es möglich, dass der Datenbankindex sich unreparabel verbogen hat (hatte ich bisher seit Version 1.5.0 noch nie). Dann kann man die Datenbank dazu zwingen den Index neu aufzubauen und anzulegen, indem man einfach im Ordner der Datenbank die Datei ''DatenbankName'' + ''.ind'' löscht. Währenddessen darf MoneyControl nicht laufen.
+Ein weiterer Performancefresser sind Programmabstürze. Natürlich treten diese hin und wieder auf, auch wenn dahinter noch nicht einmal ein Fehler in MoneyControl steckt. Solche Abstürze führen dazu, dass die Datenbank nicht sauber geschlossen wird. Bei einem erneuten Programmstart und der damit verbundenen Öffnung der Datenbankdatei werden diese ''Unsauberkeiten'' korrigiert. Dies kostet dann Zeit, sollte aber bei einem weiteren Programmstart wieder behoben sein. Sollte es, aus welchen Gründen auch immer, trotzdem zu Ungereimtheiten in den Daten kommen, dann ist es möglich, dass der Datenbankindex sich unreparabel verbogen hat (hatte ich bisher seit Version 1.5.0 noch nie). Dann kann man die Datenbank dazu zwingen den Index neu aufzubauen und anzulegen, indem man einfach im Ordner der Datenbank die Datei ''DatenbankName'' + ''.ind'' löscht. Währenddessen darf MoneyControl nicht laufen.
 
 \newpage
 \section{Konfigurationshilfen \& Beispiele}

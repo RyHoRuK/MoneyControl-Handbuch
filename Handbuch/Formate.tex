@@ -1,8 +1,3 @@
-%                     $Id: Formate.tex,v 1.3 2007/02/11 11:52:06 claudius Exp $
-%             Version: $Revision: 1.3 $
-%   Last Updated: $Date: 2007/02/11 11:52:06 $
-%      Updated By: $Author: claudius $
-
 %beides ist moeglich -- muss getestet werden
 \documentclass[a4paper, 11pt]{scrartcl}
 \setkomafont{sectioning}{\normalfont\normalcolor\bfseries} %Serifenschrift auch in Ueberschriften
@@ -23,6 +18,12 @@
 
 \DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
 
+%Schriftart definieren
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
 %Links und PDF-Referenzierungen
 \usepackage{hyperref}
 \hypersetup{%
@@ -30,10 +31,17 @@ pdftitle = {MoneyControl},
 pdfsubject = {Dokumentation},
 pdfauthor = {\textcopyright\ Claudius Sailer},
 pdfcreator = {\LaTeX\ with package \flqq hyperref\frqq},
-pdfproducer = {TeXShop}, 
+pdfproducer = {TeXstudio}, 
 colorlinks=false
 }
 
+%besondere Worte Trennung vorgeben.
+\hyphenation{
+	Money-Control
+	Money-Control-Daten-bank
+	SQLite
+	Xojo
+}
 %Seitenformatierung
 \textwidth = 190mm %Textbreite
 \textheight = 255mm %Texthöhe

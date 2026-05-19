@@ -34,3 +34,6 @@ dist/
 
 # Backup-Dateien
 *.bak
+
+#PDF-Dateien da sie immer wieder erzeugt werden können
+*.pdf
