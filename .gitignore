@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# LaTeX temporär
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Latexmk
+latexmk
+
+# temporäre Dateien
+*.tmp
+*~
+
+# Build-Ordner
+Build/
+build/
+dist/
+
+# Backup-Dateien
+*.bak
