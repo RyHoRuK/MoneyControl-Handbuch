@@ -310,9 +310,14 @@ Bitte nehmen Sie als erstes die Eingaben für Ihre allgemeinen
 Daten vor. Die finden Sie unter dem Menüpunkt Basisdaten -\texttt{>} 
 Allgemeines.
 
-
-\includegraphics{Bilder/Sonstiges/AllgemeineDaten.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/AllgemeineDaten.png}
+\end{center}
+%\vspace*{15mm}
 
 Wenn ein Hauptkonto gewählt ist, dann wird dieses Konto beim Öffnung des Buchungsfenster sofort ausgewählt. Beim Hauptdepot ist es ebenso, wenn man das Depotfenster öffnet.
 
@@ -322,19 +327,21 @@ Wenn ein Hauptkonto gewählt ist, dann wird dieses Konto beim Öffnung des Buchu
 Danach stellen Sie bitte die für Sie wichtigen Voreinstellungen 
 ein. Eine gewisse ''Voreinstellung'' ist im Programm hinterlegt, 
 so dass Sie nur noch Anpassungen an Ihre eigenen Wünsche vornehmen 
-müssen. Das Fenster finden Sie unter dem Menüpunkt ''MoneyContol'' 
+müssen. Das Fenster finden Sie unter dem Menüpunkt ''MoneyControl'' 
 -\texttt{>} ''Einstellungen...''
 
 \subsection{Ansicht}
 
-\includegraphics[width=185mm, height=157mm]{Bilder/Sonstiges/VoreinstellungenAnsicht.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/VoreinstellungenAnsicht.png}
+\end{center}
 
-\subsubsection{Letzte geöffnete Datei beim nächsten Programmstart 
-automatisch öffnen}
-Sobald eine Datenbank geöffnet wird, wird ein Alias zu dieser 
-Datei angelegt. Ist diese Option in den Voreinstellungen aktiviert, 
-dann wird beim Starten von MoneyControl diese Datenbank automatisch 
-geöffnet.
+\subsubsection{Letzte geöffnete Datei beim nächsten Programmstart automatisch öffnen}
+Ist diese Option in den Voreinstellungen aktiviert, dann wird beim Starten von MoneyControl diese Datenbank automatisch geöffnet.
 
 \subsubsection{Backupdatei der Arbeitsdatei erstellen}
 Erstellt beim Programmstart ein Backup der Arbeitsdatei, jedoch 
@@ -344,14 +351,13 @@ daß täglich ein Backup erstellt wird. Es ist besser hin und
 wieder alte Backupdateien zu löschen um wieder die Festplatte 
 zu entrümpeln als bei einem Problem mehrere Tage an Buchungen 
 nachzuziehen. Mit Apfel-S kann ein sofortiges BackUp ausgeführt 
-werden.
+werden. Bei diesem BackUp wird dann auch eine SQLite-Datei erzeugt und nicht wie die SQLite Datenbank aus bis zu 3 Dateien bestehen kann. Der *.mcdb, der *.mcdb\_shn und der *.mcdb\_wal Datei, die die Nutzung und Performance der SQLite-Datenbank erhöhen.
+
 
 \subsubsection{Backup as Textdatei erstellen}
 Die Backupdatei kann als Kopie der Arbeitsdatei erstellt werden 
-und ist somit eine fertige Datenbank oder als Textdatei, was 
-einem Datenexport entspricht. Aufgrund der größe einer Datenbank 
-empfehle ich das Backup als Textdatei anzulegen. Auch wenn dieses etwas 
-länger dauert, erzeugt aber sehr viel kleinere Dateien.
+und ist somit eine fertige Datenbank und zusätzlich als Textdatei, was 
+einem Datenexport entspricht. Es wird hier empfohlen neben dem Datenbank-Backup auch das in Textform zu aktivieren, da in einer Textdatei leichter mal was zu suchen und zu lesen ist als ein SQLite Datenbanktool zu bemühen um die Inhalte der SQlite-Datenbank zu analysieren.
 
 \subsubsection{Größe und Position der ''Haupt''-Fenster merken}
 In der Voreinstellungsdatei speichert MoneyControl die Lage und 
@@ -384,16 +390,14 @@ Dabei kann auch festgelegt werden an welcher Stelle die Kontoleiste
 positioniert werden soll. Die Kontoleiste kann mit grossen Icons 
 und Text oder mit kleinen Icons ohne Text angezeigt werden.
 
-\subsubsection{Einzahlungsfeld bei Eingabe in Auszahlungsfeld im Buchungsfenster 
-bei TAB überspringen}
+\subsubsection{Einzahlungsfeld bei Eingabe in Auszahlungsfeld im Buchungsfenster bei TAB überspringen}
 Wenn diese Voreinstellung nicht aktiviert ist, dann gelangt man 
 mit der Tabulatortaste immer von Feld Auszahlung in das Feld 
 Einzahlung. Ist diese Voreinstellung jedoch aktiviert und man 
 ändert den Wert im Feld Auszahlung, dann gelangt man beim Betätigen 
 der Tabulatortaste immer in das Feld Kommentar.
 
-\subsubsection{Warnhinweis, wenn ein Buchungssatz oder eine Depotbewegung 
-gelöscht werden soll}
+\subsubsection{Warnhinweis, wenn ein Buchungssatz oder eine Depotbewegung gelöscht werden soll}
 Wenn ein Buchungssatz oder eine Depotbewegung mit dem Löschbutton 
 gelöscht wird, dann erfolgt eine zusätzliche Abfrage, ob 
 tatsächlich der Datensatz gelöscht werden soll.
@@ -402,8 +406,7 @@ tatsächlich der Datensatz gelöscht werden soll.
 Der Fensterhintergrund kann gewählt werden in MoneyControl-Gelb 
 oder im Standard MacOS X grau.
 
-\subsubsection{Bei 'Buchungen' und 'Depot' an die geänderte Stelle 
-springen}
+\subsubsection{Bei 'Buchungen' und 'Depot' an die geänderte Stelle springen}
 Sobald man Datensätze hinzufügt, ändert oder löscht wird 
 in der ListBox nicht zum letzten in der Ansicht gesprungen, sondern 
 zu dem Segment in dem die letzte Änderung stattgefunden hat.
@@ -417,8 +420,13 @@ Um die Buchungen des heutigen Tages besser erkennen zu können, wird das Datum i
 \newpage
 \subsection{Funktionen}
 
-\includegraphics[width=185mm, height=157mm]{Bilder/Sonstiges/VoreinstellungenFunktionen.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/VoreinstellungenFunktionen.png}
+\end{center}
 
 \subsubsection{Buchungen nur incl. heute berücksichtigen (ansonsten 
 alle Buchungen)}
@@ -442,8 +450,8 @@ wenn das eingegebene Datum mehr als X Monate zurück liegt.
 Dadurch wird versucht Fehleingabe im Stile von 01.01.2001 anstelle 
 von 01.01.2002 zu verhindern.
 
-\subsubsection{Bei Daueraufträgen im Kommentar immer 'DA: ' beim Profitimport immer 'Profit: ' verwenden}
-Bei Daueraufträgen wird dem Kommentar 'DA: ' vorangestellt. Beim Import von Profitbuchungen wird im Kommentarfeld 'Profit: ' vorangestellt.
+\subsubsection{Bei Daueraufträgen im Kommentar immer 'DA: '  verwenden}
+Bei Daueraufträgen wird dem Kommentar 'DA: ' vorangestellt. (z.B. DA: Zeitschriften-Abo)
 
 \subsubsection{Jeden Dauerauftrag manuell bestätigen lassen}
 Bei der Abarbeitung der Daueraufträge (findet beim Programmstart 
@@ -451,9 +459,6 @@ statt) wird für jeden Dauerauftrag der eine Buchung erzeugen
 würde ein Fenster angezeigt in dem man nochmals Änderungen 
 vornehmen kann, den Dauerauftrag abbrechen oder ausführen lassen 
 kann.
-
-\subsubsection{Jeden Buchungssatz beim TextImport manuell bestätigen lassen}
-Beim Textimport wird jeder Datensatz, der als Buchungssatz erkannt wird, automatisch in die Datenbank von MoneyControl geschrieben. Möchte man jeden Buchungssatz vorher sehen und eventuell anpassen, dann wird durch das Aktivieren dieser Option, für jeden Buchungssatz ein Fenster mit den Buchungsdatensätzen angezeigt. Dann kann man jeden Buchungssatz manuell anpassen und entscheiden diesen Buchungssatz buchen oder nicht buchen zu lassen.
 
 \subsubsection{Maximale Anzahl von Onlineverbindungen}
 Um die Kurse der Wertpapier bei einem OnlineAnbieter abfragen 
@@ -468,8 +473,7 @@ darf man nicht vergessen, dass man die komplette Internetseite
 runterläd und dann verarbeitet. So etwas kann je nach Tageszeit 
 und Internetauslastung eben auch einmal etwas länger dauern.
 
-\subsubsection{Kategorien und Wertpapiere nach Kategoriegruppen und 
-Wertpapierarten sortieren}
+\subsubsection{Kategorien und Wertpapiere nach Kategoriegruppen und Wertpapierarten sortieren}
 Hier kann angegeben werden, ob man die Kategorien und Wertpapiere 
 in den PopupMenues und bei der Bearbeitung nach ihren Kategoriegruppen/Wertpapierarten 
 sortieren möchte oder einfach nur alphabetisch.
@@ -488,9 +492,6 @@ Im Depotfenster wird als Buchungsdatum immer ein Datum eingetragen.
 Hier kann man entscheiden, ob dies dann das aktuelle Datum oder 
 das letzte Datum in der ListBox sein soll.
 
-\subsubsection{Größe des Datenbank-Caches in MB (minimum 1MB)}
-Mit dem Datenbank-Cache kann man auf die aktuelle Speichersituation reagieren oder auch die Performance beeinflussen. Vom Hersteller der Datenbank wird eine Cachegröße von 8-20MB empfohlen. In diesem Wertebereich soll die Datenbank die beste Performance bieten. Sollten hier Änderungen vorgenommen werden, dann werden diese erst mit einem erneuten Programmstart aktiviert.
-
 \subsubsection{Konten mit der Kontogruppe 'Altkonten' nicht anzeigen}
 Konten, die die Kontogruppe 'Altkonten' zugewiesen bekommen haben, werden in den Kontopopupmenüs und anderen Auflistungen nicht mehr angezeigt. Weisst das Konto keinen Kontostand 0 aus, dann wird eine Fehlermeldung bei der Überprüfung der Kontostände ausgegeben.
 
@@ -503,7 +504,13 @@ direkt aufgerufen werden. Die einzelnen Icons können dem jeweiligen
 Konto/Depot bei der Anlage des Kontos/Depots zugewiesen werden. 
 
 \vspace{5mm}
-\includegraphics[width=185mm, height=12mm]{Bilder/Sonstiges/Buttonleiste.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/Buttonleiste.png}
+\end{center}
 \vspace{5mm}
 
 Zuerst werden die Konten und dann mit einem kurzen Abstand die Depots in der Kontoleiste dargestellt. Innerhalb der Konten und Depots wird die Reihenfolge und in wieweit ein Konto/Depot überhaupt angezeigt wird bei der Definition der Konten und Depots festgelegt. Die jeweilige Reihenfolge entspricht der Reihenfolge in den Konfigurationsfenstern (siehe auch ''Basisdaten - Buchungen'' und ''Basisdaten - Depot''). Hierzu später mehr.
@@ -518,9 +525,13 @@ Sie in der beigefügten ''BeispielDatei'' oder ''StartDatei''.
 
 \subsection{Konten}
 
-
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/Konten.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Konten.png}
+\end{center}
 
 Mit dem Button ''Neu'' werden alle Angaben in den Ursprungszustand 
 zurückgesetzt, ohne dass man dabei ans Ende der ListBox scrollen 
@@ -564,58 +575,91 @@ Mit der Auswahl ''Icon in Buttonleiste anzeigen'' kann man festlegen,
 ob das Konto mit dem Icon in der Buttonleiste angezeigt wird.
 
 
-\includegraphics[width=2.139in, height=4.319in]{Bilder/Sonstiges/Icons.jpg}
+	\includegraphics[
+	width=0.3\textwidth,
+	height=0.3\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/Icons.png}
 
 
 \subsection{Kategorien}
 
-
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/Kategorien.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Kategorien.png}
+\end{center}
 
 Die Einstellungsmöglichkeiten ''Art der Kategorie'' sind sehr wichtig für die spätere Arbeit innerhalb von MoneyControl. Man kann durch diese Einstellungen zwar keine Fehler in der Kontoführung verursachen, jedoch für die Analysen und Auswertungen sind diese Einstellungen und auch die Benutzung der einzelnen Kategorien innerhalb von MoneyControl wichtig und führen dazu, dass Analysen nutzbar oder unbrauchbar werden.
 
-Alle Buchungen von ausserhalb mit einem Geldzufluss sind Einnahmen und so sollten alle Kategorien die solche Buchungen auslösen als ''Einnahme-Kategorie'' definiert werden. Mit den Kategorien, die überwiegend Geldabflüsse nach aussen bedeuten, sollte man so verfahren, dass man diese als "Ausgabe-Kategorie" definiert. Für alle internen Buchungen, z.B. Girokonto an Sparbuch also der Kategorie ''Sparen'', wird ''Sonstige Kategorie'' gewählt, da Verschiebungen auf eigenen Konten ja keine Mehrung oder Minderung des eigenen Vermögens darstellen sondern nur Verschiebungen.
+Alle Buchungen von ausserhalb mit einem Geldzufluss sind Einnahmen und so sollten alle Kategorien die solche Buchungen auslösen als ''Einnahme-Kategorie'' definiert werden. Mit den Kategorien, die überwiegend Geldabflüsse nach aussen bedeuten, sollte man so verfahren, dass man diese als ''Ausgabe-Kategorie'' definiert. Für alle internen Buchungen, z.B. Girokonto an Sparbuch also der Kategorie ''Sparen'', wird ''Sonstige Kategorie'' gewählt, da Verschiebungen auf eigenen Konten ja keine Mehrung oder Minderung des eigenen Vermögens darstellen sondern nur Verschiebungen.
 \begin{quote}
 Als Beispiel soll hier einmal die Kategorie ''Lohnsteuer'' verwendet werden. Diese Kategorie ist als ''Ausgabe-Kategorie'' angelegt, da man überwiegend Geldabflüsse unter dieser Kategorie verbucht. Eine Steuerrückerstattung wird dann zwar auch unter der Kategorie ''Lohnsteuer'' verbucht, was dann jedoch zu einer Verringerung der tatsächlich bezahlten Lohnsteuer führt. Hier ist es also absolut korrekt einer Ausgabe-Kategorie einen Geldzufluss zuzuweisen. Nach mehreren Tests habe ich mich aber dafür entschieden eine eigene Kategorie ''Steuerrückerstattung'' oder ''Rückerstattung'' anzulegen.\\
 Ebenso verhält es sich z.B. mit dem Bruttolohn. Sollte hier z.B. ausversehen zuviel bezahlter Bruttolohn wieder zurück gefordert werden, so wird dies trotzdem unter der Kategorie ''Bruttolohn'' verbucht. Das führt in den Analysen und den Ergebnisauswertungen, dann zu einem korrekten Wert, obwohl diese Ausgabe einer Einnahme-Kategorie zugewiesen wurde.
 \end{quote}
-Einnahme- und Ausgabe-Kategorien zu verwenden um Buchungen von einem Eigenkonto zu einem anderen Eigenkonto durchzuführen ist aus der Sicht von MoneyControl nicht korrekt und führt bei den Analysen und Ergebnisdarstellungen zu falschen Zahlen. Wie schon oben angemerkt, die Richtigkeit der Konten und Kontostände ist davon nicht betroffen. Einen recht gut aufeinander abgestimmten Datenbestand kann man der ''StartDatei'' entnehmen, die für einen Einstieg in MoneyControl, die besten Voraussetzungen mitbringt und den mühseligen Konfigurationsweg massiv abkürzen oder sogar ganz entfallen lässt. Das Kategorie-Setup der StartDatei wurde über die Jahre immer wieder aktualisiert und den neuesten Gegebenheiten und Erfahrungen angepasst. Natürlich können hierbei nicht alle Möglichkeiten abgedeckt werden, jedoch sollte die Abdeckung bei ca. 80\% liegen.
-
-Ebenso werden ich zum Thema MWSt später genauer eingehen.
+Einnahme- und Ausgabe-Kategorien zu verwenden um Buchungen von einem Eigenkonto zu einem anderen Eigenkonto durchzuführen ist aus der Sicht von MoneyControl nicht korrekt und führt bei den Analysen und Ergebnisdarstellungen zu falschen Zahlen. Wie schon oben angemerkt, die Richtigkeit der Konten und Kontostände ist davon nicht betroffen. Einen recht gut aufeinander abgestimmten Datenbestand kann man der ''StartDatei'' entnehmen, die für einen Einstieg in MoneyControl, die besten Voraussetzungen mitbringt und den aufwendigen Konfigurationsweg massiv abkürzen oder sogar ganz entfallen lässt. Das Kategorie-Setup der StartDatei wurde über die Jahre immer wieder aktualisiert und den neuesten Gegebenheiten und Erfahrungen angepasst. Natürlich können hierbei nicht alle Möglichkeiten abgedeckt werden, jedoch sollte die Abdeckung bei ca. 80\% liegen.
 
 Die Vergabe von Budgets für einzelne Kategorien basiert auf Wochen-, Monats- und auf Jahresbudgets (Kalenderjahr). Eine automatische Budgetkontrolle ist nicht implementiert. Die einzelnen Budgets können unter dem Menüpunkt ''Analysen'' graphisch und in Tabellenform ausgewertet werden. Dabei wird das Budget als schwarzer Strich in den Grafiken angezeigt. In der Tabellenform wird neben der absoluten auch eine prozentuale Abweichung ausgegeben.
 
 \subsection{Kategorie-Gruppen}
 
-
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/KategorieGruppen.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/KategorieGruppen.png}
+\end{center}
 
 
 \subsection{Daueraufträge}
 
-
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/Dauerauftraege.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Dauerauftraege.png}
+\end{center}
 
 Daueraufträge sollen Ihnen ständig wiederkehrende Buchungen abnehmen, wie z.B. Sparen mtl. \EUR{100} von Girokonto zu Sparbuch. Bei den Daueraufträgen ist zu beachten, daß 
 aufgrund der unterschiedlichen Anzahl von Tagen in den Monaten Termine für monatliche Daueraufträge nur bis maximal zum 28. eines jeden Monats zulässig sind.
 
 \subsection{Kontoarten}
 
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/KontoArten.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/KontoArten.png}
+\end{center}
 
 Das Bild zeigt mögliche KontoArten, die selbsterklärend sind.
 
 \subsection{Kontogruppen}
 
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/KontoGruppen.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/KontoGruppen.png}
+\end{center}
 
 Hier kann man Konten zu einer Gruppe zusammenfassen. Diese Kontogruppen können dann wiederum zur Sortierung oder Auswertung verwendet werden.
 
 \subsection{Buchungsmakros}
 
-\includegraphics[width=185mm, height=105mm]{Bilder/Buchungen/Buchungsmakros.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Buchungsmakros.png}
+\end{center}
 
 Unter dem Punkt Buchungsmakros können Schablonen für Buchungen 
 angelegt werden. Sobald man im Buchungsfenster dann ausserhalb 
@@ -633,17 +677,17 @@ In vielen Bereichen von MoneyControl gibt es die Möglichkeit den Button ''Lösc
 Nach betätigen des Button ''Löschen'' wird der Datensatz sofort und unwiederbringlich aus der Datenbank entfernt (z.B. Daueraufträge, Buchungsmakros).
 
 \subsection{verzögertes Löschen}
-Der Datensatz wird nach betätigen des Button ''Lösche'' in der Datenbank als gelöscht markiert. Erst über einen gesonderten Programmteil kann der Datensatz endgültig aus der Datenbank entfernt werden (z.B. Buchungen, Depotbewegungen).
+Der Datensatz wird nach betätigen des Button ''Löschen'' in der Datenbank als gelöscht markiert. Erst über einen gesonderten Programmteil kann der Datensatz endgültig aus der Datenbank entfernt werden. Das gilt für Buchungen und Depotbewegungen.
 
 \subsection{Löschendes Löschen}
-Der Datenbanksatz wird aus der Datenbank entfernt. Gleichzeitig werden alle sonstigen Datenbanksätze, die auf den zu löschenden Datensatz referenziert haben, derart angepasst, dass die Referenz gelöscht wird (z.B. OnlineAnbieter, MwSt-Sätze).
+Der Datenbanksatz wird aus der Datenbank entfernt. Gleichzeitig werden alle sonstigen Datenbanksätze, die auf den zu löschenden Datensatz referenziert haben, derart angepasst, dass die Referenz gelöscht wird (z.B. OnlineAnbieter).
 
 \subsection{Kaskadierendes Löschen}
 Wird ein Datensatz gelöscht, wird er aus der Datenbank entfernt. Alle Datensätze, die auf den zu löschenden Datensatz referenzieren, werden ebenso gelöscht (z.B. wird eine Depotbewegung endgültig gelöscht, dann wird auch der korrespondierende Buchungssatz gelöscht).
 
 \subsection{Verbotenes Löschen}
 \subsubsection{Weg 1}
-Wird der Button ''Löschen'' gedrückt, erscheint eine Fehlermeldung, dass der Datensatz noch referenziert/genutzt wird und nicht gelöscht werden kann. Es müssen erst alle Referenzen manuell gelöscht oder entfernt werden. Existiert keine Referenzierung, dann wird der Datensatz sofort aus der Datenbank entfernt (z.B. Wertpapiere, Depotkonten, Wertpapierarten).
+Wird der Button ''Löschen'' gedrückt, erscheint eine Fehlermeldung, dass der Datensatz noch referenziert/genutzt wird und nicht gelöscht werden kann. Es müssen erst alle Referenzen manuell gelöscht oder entfernt werden. Existiert keine Referenzierung, dann wird der Datensatz sofort aus der Datenbank entfernt (z.B. Wertpapiere, Depotkonten, Wertpapierarten, KontoArten, KontoGruppen).
 
 \subsubsection{Weg 2}
 Verhält sich wie Weg 1, jedoch bietet MoneyControl an den zu löschenden Wert durch einen anderen, der auszuwählen ist, zu ersetzen (z.B. Konten, Kategorien, Kategoriegruppen).
@@ -659,7 +703,13 @@ notwendig Kursanbieter anlegen.
 
 \subsection{DepotKonten}
 
-\includegraphics[width=185mm, height=105mm]{Bilder/Depot/DepotKonten.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/DepotKonten.png}
+\end{center}
 
 Die Funktion hinter ''Bevorzugtes Verrechnungskonto'' ist entsprechend 
 dem ''Bevorzugtes Gegenkonto'' bei Konten für Buchungen.
@@ -671,8 +721,13 @@ Buttonleiste angezeigt wird.
 
 \subsection{Wertpapiere}
 
-
-\includegraphics[width=185mm, height=105mm]{Bilder/Depot/Wertpapiere.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/Wertpapiere.png}
+\end{center}
 
 
 Der Name dient als Identifikationsmerkmal im Depotfenster und 
@@ -724,20 +779,38 @@ Frame-Seiten verwendet, denn daraus läßt sich kein Kurs extrahieren.
 
 \subsection{Währungen}
 
-\includegraphics[width=185mm, height=121mm]{Bilder/Depot/Waehrungen.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/Waehrungen.png}
+\end{center}
 
 Unter Währungen können alle Währungen mit Wechselkurs zur Basiswährung von MoneyControl angelegt werden. Was die Währungseinheit und die Auswahlmöglichkeit 'Multiplizieren' und 'Dividieren' zu bedeuten haben, kann der Information 'Berechnungsformel' entnommen werden. Das dort jeweils aufgeführte Beispiel hilft dabei die Auswahlmöglichkeiten verständlich darzustellen.
 
 \subsection{Wertpapierarten}
 
-\includegraphics[width=185mm, height=121mm]{Bilder/Depot/WertpapierArten.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/WertpapierArten.png}
+\end{center}
 
 
 Hier kann man verschiedene Wertpapiergattungen anlegen.
 
 \subsection{Onlineanbieter von Kursen}
 
-\includegraphics[width=185mm, height=121mm]{Bilder/Depot/OnlineAnbieter.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/OnlineAnbieter.png}
+\end{center}
 
 Hier kann man Onlineanbieter definieren von deren Homepage man 
 Kurse abfragen möchte. Im Feld ''Erste Information zum Trennen'' 
@@ -772,11 +845,17 @@ dann muss man im html-Code prüfen wie dort diese Bezeichnung
 codiert ist. Eventuell muss man dann in das Feld ''Erste Information 
 zum Trennen'' R\&uuml;cknahmepreis hineinschreiben.
 
-\includegraphics[width=185mm, height=121mm]{Bilder/Depot/OnlineAnbieter.jpg}
-
 Um die Anbieter und die dafür eingegebenen ''Trenner'' zu testen, 
 kann man hier einfach einen ''Online Code'' eingeben und auf den 
-Button ''Test'' drücken. Schon versucht MoneyControl die Daten 
+Button ''Test'' drücken.
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/OnlineAnbieter2.png}
+\end{center}
+Schon versucht MoneyControl die Daten 
 aus dem Internet zu laden und gibt dann die korrekten Daten als 
 Ergebnis wieder zurück. Wird hinter ''Text zwischen den Trennern:'' 
 nichts stehen nach dem Test, dann kann das daran liegen, das 
@@ -786,9 +865,13 @@ darstellen lassen. Aus diesem Grund oder sollten die Informationen
 nicht ausreichen, so steht auch noch der Button ''html-Code'' 
 zur Verfügung. Damit gelangt man zu nachfolgender Seite.
 
-
-\includegraphics[width=185mm, height=161mm]{Bilder/Depot/HtmlCode.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/HtmlCode.png}
+\end{center}
 
 In diesem Fenster wird der html-Code der geladenen Seite angezeigt. 
 Sollten sich auf der Seite die relevanten ''Trenner'' befinden, 
@@ -823,10 +906,15 @@ border=2\texttt{>}27,1 & 0\\
 Buchungsdaten eingeben. Zuerst müssen Sie ein ''Konto'' (nur Eigenkonten werden angezeigt) auswählen. Sobald Sie Ihre Daten eingegeben haben und auf ''Hinzufügen'' gehen, sehen Sie Ihre 
 Angaben in dem Fenster darunter. Natürlich können Sie auch Änderungen und Löschungen vornehmen, indem Sie die gewünschte Buchung auswählen und dann den entsprechenden Button klicken. Sobald Buchungen angezeigt werden, kann man auch im Menü ''Bearbeiten'' den Punkt ''Finden'' und ''Erneut Finden'' auswählen.
 
-\includegraphics[width=185mm, height=148mm]{Bilder/Buchungen/Buchungen.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Buchungen.png}
+\end{center}
 
-Gerade wird über das Contextual Menü die MarkoBuchungen die 
-eingestellt wurden angezeigt.
+Gerade werden über das Contextual Menü die MarkoBuchungen die eingestellt wurden angezeigt.
 
 Wenn das Datum den Fokus hat, dann kann mit ''+'' oder ''PfeilAufwärts'' das Datum um einen Tag vorwärtsgestellt, mit ''-'' oder ''PfeilRunter'' das Datum um einen Tag zurückgestellt und mit ''='' oder ''*'' 
 wird das heutige Datum eingestellt.
@@ -834,21 +922,39 @@ wird das heutige Datum eingestellt.
 Beim Datumsfeld sind folgende Zeichen zulässig: 0123456789./\newline
 Bei den Zahlenfeldern sind folgende Zeichen zulässig: 0123456789,.
 
-Wählt man mehr als eine Zeile aus, dann wird im HelpTag der Listbox die Summe der Auszahlungen und Einzahlungen angezeigt.
+Wählt man mehr als eine Zeile aus, dann wird einem ToolTip der Listbox die Summe der Auszahlungen und Einzahlungen angezeigt.
 
 \subsection{Abgleich}
 
-\includegraphics[width=185mm, height=148mm]{Bilder/Buchungen/Buchungen_02.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Buchungen_02.png}
+\end{center}
 
 Wird ein Buchungssatz ausgewählt, dann wird nicht nur der Button ''Löschen'' aktiviert, sondern auch der Button ''Abgleich'' hinter dem Datum. Wird nun dieser Button gedrückt, dann erscheint folgendes Fenster.
 
-\includegraphics[width=185mm, height=148mm]{Bilder/Buchungen/Buchungen_03.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Buchungen_03.png}
+\end{center}
 
 Gibt man nun einen gewünschten Kontostand ein, dann ermittelt MoneyControl einen ''Korrekturbuchungssatz'' und fügt diesen automatisch ein. Als Gegenkonto wird das Konto ''Abgleich'' verwendet und als Kategorie ''Sonstiges''. Es ist darauf zu achten, dass bei der Verwendung dieser Funktionalität, der letzte Buchungssatz eines Tages ausgewählt wird, MoneyControl die Buchungssätze nach den Kriterien Datum, Gegenkonto und Kategorie sortiert ausgibt.
 
 Das Ergebnis ist dann in folgendem Bild zu sehen.
 
-\includegraphics[width=185mm, height=148mm]{Bilder/Buchungen/Buchungen_04.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/Buchungen_04.png}
+\end{center}
 
 \newpage
 \section{Depot}
@@ -878,7 +984,14 @@ mit 0 Tagen ausgewiesen. Ist kein letzter Kauftag vorhanden,
 dann wird auch keine Laufzeit angegeben.
 
 
-\includegraphics[width=185mm, height=127mm]{Bilder/Depot/Depot.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/Depot.png}
+\end{center}
+
 
 
 Um bei den Beständen auf die schnelle neue aktuelle Kurse eingeben 
@@ -900,8 +1013,13 @@ Entweder aus dem Fenster ''Depot'' heraus oder über das Menü
 ''Basisdaten'', ''Depot'', ''Kurse aktualisieren'' kann das Fenster 
 ''Aktuelle Kurse Schnelleingabe'' aufgerufen werden.
 
-
-\includegraphics[width=183mm, height=176mm]{Bilder/Depot/AktuelleKurse.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/AktuelleKurse.png}
+\end{center}
 
 
 Wird dieses Fenster über das Fenster ''Depot'' aufgerufen werden 
@@ -944,13 +1062,30 @@ Buchungen und Depotbewegungen werden beim Löschen im Buchungsfenster oder Depot
 
 Mit dem Button ''Löschen'' werden alle Buchungssätze und Depotbewegungen gelöscht bis incl. dem Datum des davor stehenden Eingabefeldes. Beim Aufruf des Menüpunktes wird dieses Eingabefeld automatisch mit dem Jahresende des Vorjahres befüllt.
 
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/GeloeschtBuchungen.png}
+\end{center}
 
-\includegraphics[width=185mm, height=128mm]{Bilder/Buchungen/GeloeschtBuchungen.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/GeloeschtBuchungen2.png}
+\end{center}
+Aktiviert man eine Zeile und dann das ContextualMenü, dann kann man auch einen einzelnen Buchungssatz entweder entgültig löschen oder wieder reaktivieren, so dass er im normalen Buchungsfenster wieder erscheint.
 
-
-
-\includegraphics[width=185mm, height=128mm]{Bilder/Depot/GeloeschtDepot.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Depot/GeloeschtDepot.png}
+\end{center}
 
 \newpage
 \section{Extras}
@@ -959,9 +1094,13 @@ stellen.
 
 \subsection{Gesamtübersicht}
 
-
-\includegraphics[width=185mm, height=141mm]{Bilder/AnalyseErgebnisse/Gesamtuebersicht.jpg}
-
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/Gesamtuebersicht.png}
+\end{center}
 
 Hierbei ist zu beachten, daß bei den Berechungen zu den Salden 
 der Depotkonten nur Wertpapiere berücksichtigt werden die auch 
@@ -1045,17 +1184,41 @@ Diese Analysemöglichkeit steht nur in der tabellarischen Form zur Verfügung.
 
 \subsubsection{Tabellarisch}
 
-
-\includegraphics[width=185mm, height=106mm]{Bilder/AnalyseErgebnisse/AnalyseTabelle.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseTabelle.png}
+\end{center}
 
 
 \subsubsection{Graphisch}
 \paragraph{Balkengrafik}%\texttt{ }\newline
-\includegraphics[width=185mm, height=106mm]{Bilder/AnalyseErgebnisse/AnalyseGraphisch.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseGraphisch.png}
+\end{center}
 \paragraph{Verlaufschart}%\texttt{ }\newline
-\includegraphics[width=185mm, height=106mm]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart1.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart1.png}
+\end{center}
+
 \paragraph{Vergleichschart}%\texttt{ }\newline
-\includegraphics[width=185mm, height=106mm]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart2.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart2.png}
+\end{center}
 
 \subsubsection{Anmerkungen}
 Zu den Analysen sind noch Anmerkung zu machen. Beim Testen 
@@ -1109,7 +1272,13 @@ Bei den Analysen zu den Kategoriegruppen wird eine Kategoriegruppe zu einer Einn
 \newpage
 \subsection{Kategorie Auswertung}
 
-\includegraphics[width=185mm, height=109mm]{Bilder/AnalyseErgebnisse/Nahrungsmittel.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/Nahrungsmittel.png}
+\end{center}
 
 Hier können alle Buchungen einer oder aller Kategorien nach Datum sortiert angezeigt werden. Das Anfangs- und Enddatum kann als Filter gespeichert werden. Diese Definitionen für Anfangs- und Enddatum werden dann auch bei der Ermittlung der Werte in der Gesamtübersicht für Kategorien (Kategoriegruppen) angewendet.
 
@@ -1118,8 +1287,13 @@ Sollte eine Datum als Filter gespeichert sein, dann wird die Voreinstellung ''Bu
 \newpage
 \subsection{Datenbank bereinigen}
 
-
-\includegraphics[width=155mm, height=75mm]{Bilder/Sonstiges/DBCleaner.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/DBCleaner.png}
+\end{center}
 
 
 Hier werde alle Buchugnen gesucht, die entweder ein identisches 
@@ -1132,13 +1306,13 @@ auch noch vollkommen unbedeutend sind für MoneyControl, kann
 man diese Buchungssätze auch löschen. Diese Funktionalität 
 wird hier zur Verfügung gestellt.
 
-Bei den Downloads von MoneyControl sind 2 MSQL-Reports (MSQLFremdKontoZuFremdKonto, 
-MSQLHerkkontoGleichZielkonto = funktioniert mit der aktuellen Datenbankversion nicht mehr) beigefügt, die genau diese Buchungssätze im Detail auflisten.
+Bei den Downloads von MoneyControl sind 2 MSQL-Reports MSQL\_Fremdkonto\_zu\_Fremdkonto\_Buchungen, 
+MSQL\_Alle\_Buchungen\_mit\_HerkKonto\_gleich\_ZielKonto beigefügt, die genau diese Buchungssätze im Detail auflisten.
 
 Wann können Werte ungleich 0 vorkommen:
 \begin{compactitem}  
 \item[-]Ein Konto wurde gelöscht und durch ein anderes Konto ersetzt
-\item[-]In einer der Datenbankexportdateien wurden manuelle Veränderungen vorgenommen
+\item[-]Ein Konto wurde von Eigenkonto auf Fremdkonto umgestellt
 \end{compactitem}
 
 \newpage
@@ -1148,8 +1322,13 @@ man im System hat, wieviel Konten, Kategorien etc. angelegt sind,
 welche Konten, Kategorien etc. zwar angelegt, aber noch nie benutzt 
 wurden.
 
-
-\includegraphics[width=185mm, height=162mm]{Bilder/Sonstiges/Statistik.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Sonstiges/Statistik.png}
+\end{center}
 
 
 \newpage
@@ -1160,7 +1339,7 @@ Hier kann eine Text-Datei importiert werden, die aus MoneyControl
 zuvor über Datenbank Export exportiert wurde. Dafür wird 
 zuerst die gesammte bisherige Datenbank geleert. Hat man bei 
 der BackUp-Funktionalität von MoneyControl die Datenart ''Textdatei'' 
-ausgewählt, dannentsprechen diese Backup-Dateien den Datenbankexport-Dateien und können importiert werden.
+ausgewählt, dann entsprechen diese Backup-Dateien den Datenbankexport-Dateien und können importiert werden.
 
 
 \newpage
@@ -1178,166 +1357,194 @@ Daten neu gefüllt.
 Hier kann die aktuelle Tabelle mit ihren Werten in eine Textdatei 
 exportiert werden. Die einzelnen Spalten werden durch TABULATOR 
 voneinander getrennt. Dieses Format nennt man oft auch ASCII-Grid 
-und läßt sich in alle mir bekannten Tabellenkalkulationen 
+und läßt sich in allen mir bekannten Tabellenkalkulationen 
 zur Weiterverarbeitung importieren und in vielen anderen Anwendungen 
-ebenfalls. Das Format der Textdatei entspricht dem Zeichenformat MacRoman.
+ebenfalls. Das Format der Textdatei entspricht dem Zeichenformat UTF8.
 
 \newpage
 \section{MSQL}
-\subsection{Konfigurationen und Einstellungen in MSQL}
 Bei MSQL handelt es sich um ein Report-Generator-Tool, das helfen 
 soll, ohne große SQL-Kenntnisse, eigene Reports für MoneyControl 
 zusammen zu stellen.
+Das MSQL-Fenster teilt sich in 8 Tabs auf die aufeinander aubauend bis zum Ergebnis in Tabellenform bestimmte Aufgaben übernehmen oder erfüllen können.
+
+\subsection{Allgemein}
+
+Im TAB Allgemein können Reports, die bereits angelegt sind über das PopupMenü ''Vorhandene Reports'' ausgewählt und geladen werden.
 
 
-\includegraphics[width=185mm, height=151mm]{Bilder/MSQL/MSQLBasis.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_01.png}
+\end{center}
 
+Ist ein Report geladen, dann sieht es z.B. wie folgt aus.
 
-Im Basisfenster kann man sich seinen Report nach eigenen Vorstellungen 
-zusammenstellen. Berechnungsfelder (CalcFeld) und/oder Datumsfelder 
-(DatumsFeld) erweitern die Möglichkeiten und geben weitere 
-Funktionalitäten. Darüber hinaus lassen sich mit ''Restrictions'' 
-die Abfragen einschränken. über den Button ''Ausführen'' 
-kann dann die Reporterstellung gestartet werden.
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_02.png}
+\end{center}
 
-Das Fenster ''MSQL'' wird geprägt durch 3 Listboxen. Ganz links 
-unten befindet sich die ListBox für die zur Verfügung stehenden 
-Tabellen von MoneyControl. Dabei werden entweder alle zur Verfügung 
-stehenden Tabellen angezeigt (wenn man sich auf der untersten Tabellenhirarchie 
-befindet) oder die Tabellen, die in der aktivierten Tabelle als 
-Verlinkungen zur Verfügung stehen. Sobald man eine Tabelle 
-auswählt, werden in der ListBox links oben die Felder der Tabelle 
-angezeigt. Wenn ein TabellenFeld eine Referenz zu einer anderen 
-Tabelle beinhaltet, dann wird die referenzierte Tabelle in der 
-ListBox für die Tabelle (links unten) angezeigt. Mit dem Button 
-''Einfügen'' kann man ausgewählte Tabellenfelder 
-in den Report übernehmen, mit einem Klick auf eine Tabelle 
-in der Listbox für Tabellen kann man sich eine Hirarchieebene 
-tiefer in die Datenbankstruktur bewegen. Mit dem Button ''Zurück'' 
-geht es den Hierarchieweg rückwärts, bis man sich wieder 
-an der Ausgangsposition befindet. Durch das Navigieren in der 
-Datenbankstruktur und das gezielte Auswählen von Tabellenfeldern, 
-kann man sich seine individuellen Reports zusammen stellen.
-
-
-\includegraphics[width=185mm, height=151mm]{Bilder/MSQL/MSQLCalcFeld.jpg}
-
-Wenn man in der größten ListBox, die die Reportbestandteile 
-anzeigt, eine Zeile auswählen, dann werden änderbare Daten 
-unterhalb der Listbox angezeigt und auch der Datenbankpfad (bei 
-CalcFeldern und DatumsFeldern die Berechnungsformel), der zu 
-diesem Feld führt. Gleichzeitig wird in den Listboxen für 
-die Tabellen und Tabellenfelder genau dieses ausgewählte Feld 
-und der dazugehörige Pfad nachgebildet und angezeigt (Nicht 
-bei CalcFeld und DatumsFeld). Alle änderbaren Informationen 
-können dann angepasst und mit dem Button ''Update'' 
-für den Report aktiviert werden. Mit dem Button ''Alles 
-Löschen'' lässt sich der gesamte Report aus dem Arbeitsspeicher 
-entfernen und mit dem Button ''Löschen'' die jeweils 
-ausgewählte ReportZeile. Sollte auf diese zu löschende Zeile 
-jedoch eine Referenz zu einer Restriction oder zu einem CalcFeld/DatumsFeld 
-bestehen, dann erscheint eine Warnmeldung und die Löschung 
-wird nicht durchgeführt. über den Button ''Speichern''
-erscheint ein Speicherndialog, über den man den Report in seinem 
-aktuellen Zustand speichern kann. Mit dem Button ''Laden'' 
-kann man einmal abgespeicherte Reports auch wieder in MSQL laden. 
-Dabei macht MSQL einen kleinen Test der Datei um abzuprüfen, 
-ob es sich bei der Datei, die versucht wird zu laden, auch tatsächlich 
-um eine MSQL-Datei handelt.
-
-Wenn man den Button ''Ausführen'' drückt, dann 
-wird der Report mit seinen Bestandteilen erst zusammengebaut 
-und danach erstellt. Dabei kann, sobald das Fenster ''Result'' 
-angezeigt wird, im Fenster ''MSQL'' weitergearbeitet werden, ohne 
-dadurch die Ergebnisse des Reports zu verändern. Erst bei nochmaligem 
-drücken des ''Ausführen''-Buttons werden die Änderungen des Reports an das Fenster ''Result'' übertragen. Somit kann im Fenster ''Result'' der Report beliebig oft wiederholt 
-werden, auch wenn im Fenster ''MSQL'' die Reportmerkmal bereits 
-massiv verändert wurden oder ein anderer Report über den 
-Button ''Laden'' geladen wurde.
-
-CalcFelder geben die Möglichkeit Berechnungen in MSQL zu integrieren. 
-Da alle Zahlen in der MoneyControl-Datenbank als Ganzzahlen abgelegt 
-sind, muss man, um z.B. die Buchungsbeträge zu bekommen, den 
-Betrag durch 100.00 teilen. Wenn man durch 100 teilt, dann erhält man nach einer Integer durch Integer Berechnung wieder einen Integerwert und verliert dadurch die Nachkommastellen. Bei Integer geteilt durch 100.00 (=float) ist das Ergebnis eine Kommazahl.
-
-
-\includegraphics[width=185mm, height=151mm]{Bilder/MSQL/MSQLDatumsFeld.jpg}
-
-
-Mit ''Datumsfeld'' kann man verschiedene Berechnungen mit Datumsfeldern 
-erstellen.
-
-
-\includegraphics[width=185mm, height=151mm]{Bilder/MSQL/MSQLRestrictions.jpg}
-
-
-Bei Restrictions werden dem Report Einschränkungen hinzugefügt. 
-Dabei können statische wie dynamische Einschränkungen verwendet 
-werden. Alle statischen Einschränkungen werden beim ''Ausführen'' 
-des Reports direkt in SQL-Code umgesetzt. Alle dynamischen Einschränkungen 
-werden nach dem Drücken des Buttons ''Ausführen'' angezeigt 
-und abgefragt.
-
-''Restrictions'' können nur für Felder erfasst werden, die auch für den Report ausgewählt wurden. Möchte man diese Felder jedoch z.B. nicht anzeigen, dann kann man diese Felder im Output nicht anzeigen (=hide) lassen.
-
-\newpage
-\subsection{Output von MSQL}
-
-
-\includegraphics[width=185mm, height=128mm]{Bilder/MSQL/MSQLInput.jpg}
-
-
-Hier sieht man z.B. eine dynamische Einschränkung, wobei abgefragt 
-wird ''Welche Kategorie'' man sich anzeigen lassen möchte. MSQL bietet hier den Funktionsumfang des ''Autoausfüllens'' indem die eingegebenen Werte mit den Werten in der Datenbank verglichen werden.
-
-
-\includegraphics[width=185mm, height=128mm]{Bilder/MSQL/MSQLResult.jpg}
-
-
-Das ''Result-Fenster'' gibt das Ergebnis des Reports aus.
-
-
-\includegraphics[width=185mm, height=62mm]{Bilder/MSQL/MSQL_SQL-Code.jpg}
-
-
-über ein Contextual-Menü, das man im ''Result-Fenster'' aktivieren 
-kann, kann man sich den Report-SQL-Code anzeigen lassen. Man 
-kann auch die Input-Einschränkung sehen:
-
- \textit{\hspace{1cm}''AND (t4.Kategorie\_Name='Sonstiges' ''}
-
-\newpage
-\subsection{Anmerkungen/Einschränkungen}
-Trotz der Möglichkeiten, die MSQL bietet, gibt es leider auch 
-Einschränkungen, die MSQL mit sich bringt und die zum Einen 
-an der Entwicklungsumgebung RealBasic liegen oder zum Anderen 
-an der darunter liegenden Valentina Datenbank.
-
-\subsubsection{RealBasic}
-\begin{compactitem}
-\item[-] RealBasic kann intern Ganzzahlen mit doppelter Länge (8 Byte) 
-verarbeiten. Ein MSQL-Report darf somit aus maximal 63 Zeilen (Tabellen- oder Calcfeldern)
-bestehen. Ob überhaupt je diese Grenze mit einem Report erreicht 
-wird, kann ich nicht sagen, halte ich derzeit jedoch für sehr unwahrscheinlich 
-und somit eher für die Ausnahme.
+\begin{compactitem}  
+	\item[-]Button - Neu - Es werden alle bisherigen Einstellungen zurück gesetzt
+	\item[-]Button - Laden - Es wird der im Popupmenü ausgewählre Report geladen
+	\item[-]Button - Ausführen - Der geladene oder ein neu gebauter Report wird ausgeführt
+	\item[-]Button - Speichern - Der geladene oder ein neu zusammengebauter Report wird gespeichert
+	\item[-]Button - Speichern unter - Der geladene oder ein neu zusammengebauter Report wird unter einem neuen Namen gespeichert
+	\item[-]Button - Löschen - Der ausgewählte Report wird auch auf der Filestruktur für immer gelöscht
+	\item[-]Button - Report prüfen - Der Report wird auf eventuelle Fehler geprüft und es wird ein Datei erzeugt, die das Ergebnis der Analyse beinhaltet
 \end{compactitem}
 
-\subsubsection{Valentina}
-\begin{compactitem}
-\item[-] Der gesamte Prozess zur Ermittlung und Darstellung des Reports 
-wurde in einem Thread ausgelagert, so dass mit MSQL und MoneyControl 
-weiter gearbeitet werden kann.
-\item[-] Derzeit können für 
-CalcFelder und DatumsFelder keine Restrictions erfaßt werden 
-und auch nicht als Berechnungsgrundlage/Referenz zugegriffen 
-werden.
-\item[-] Wenn 2 Tabellen über Tabellenfelder miteinander in den Restrictions 
-verknüpft werden sollen, dann unterstützt Valentina nur einen 
-Istgleich-Vergleich. (z.B. Tabelle1.Nachname = Tabelle5.Name)
-\item[-] Restrictions lassen auch LIKE-Bedingungen zu (Gilt für sämtliche 
-Textvergleiche jedoch nicht für Zahlen oder Datum). Um eine 
-Restriction als LIKE-Restriction erkennen zu können, muss der 
-Bedingungsteil wie folgt aussehen:
+Reportname und Beschreibung sind 2 Felder die men selber verändern kann und die sich dann auf das nächste Speichern auswirken. der Reportname bildet am Ende den Dateinamen auf der Filestruktur und die Beschreibung wird in dieser gespeicherten Datei inkl. aller für den Report relevanten Informationen mit abgelegt.
+
+Das Feld Report-Information gibt technische Informationen zum geladenen oder zusammengebauten Report.
+
+\subsection{Spalten}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_03.png}
+\end{center}
+
+Im diesem TAB kann man die Felder dieses Reports definieren. Dabei muss man am Anfang einer Reporterstellung immer eine Starttabelle definieren von deraus man dann durch die Datenbankstruktur nach unten wandert. Man kann dabei Felder auswählen und dem Report hinzufügen. Man kann die Reihenfolge der ausgewählten Tabellenfelder verändern, ihre Bezeichnung (später im Ergebnis ist das dann die Überschrift), die Breite, das Ausgabeformat, ob sie angezeigt werden oder nicht und ob es in einer oder mehrere Endzeilen eine Summe-, Minimum-, Maximum-, Durchschnitts- oder Anzahlzeile geben soll.
+Die in der Datenbank abgelegten Zahlen, die dort ausschliesslich als Ganzhalne abgelegt werden, werden mit ihren definierten Nachkommestellen erkannt und bei der Anzeige in der Ergebnistabelle auch korrekt umgerechnet und dargestellt.
+
+De Button ''Zurücksetzen'' löscht alle bisherigen Einstellungen und man kann wieder bei Null anfangen. Der Button ''Ebene zurück'' lässt einen in der Datenbankebene zurückwandern. Er ist nur aktiv solange man sich nicht auf der obersten Ebene in der Datenbank befindet. In der Liste 'Verfügbare Felder' kann man neben diverser Felder auch die Verknüpfungen zu anderen Tabellen sehen. Gut erkennbar an dem ''>'' hinter dem Namen und dem fehlenden Text in der Spalte ''Typ''.
+
+Vermutlich ist es am Einfachsten, wenn man einen der mitgelieferten Reports läd und dann mit ihnen spielt. So kann man die Funktionsweise am schnellsten erkennen und lernen.
+
+Neben den einfachen Auswahlmöglichkeiten kann man in MSQL auf verschiedene Berechnungen einbinden.
+
+So gibt es ein CalcDate und ein CalcField.
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_03a.png}
+\end{center}
+
+Im CalcDate kann man mit Datumsfeldern folgende Berechnungen anstellen. ein +X kann hier auch eine negative Zahl beinhalten und man kann eine Überschrift im Ergebnisfenster festlegen. In CalcDate werden einem nur die Datumsfelder aus der Datenbank angebote, die vorher auch ausgewählt wurden und somit in der Liste ''Reportspalten'' aufgeführt werden. Möchte man mit diesem Tabellenfeld aber nur rechnen es aber am Ende selber nicht sehen, dann kann die CheckBox ''Sichtbar'' deaktivieren und das Feld wird nicht angezeigt.
+
+\begin{compactitem}  
+	\item[-]Datum + X Tage
+	\item[-]Datum + X Monate
+	\item[-]Datum + X Jahre
+	\item[-]Tage zwischen Datum1 und Datum2
+	\item[-]Tage zwischen Datum und heute
+	\item[-]Tage zwischen heute und Datum
+	\item[-]Tag von Datum
+	\item[-]Monat von Datum
+	\item[-]Quartal von Datum
+	\item[-]Jahr von Datum
+\end{compactitem}
+
+
+Mit ''CalcField'' hat mein ein noch etwas mächtigeres Tool Man kann beliebige Zahlenfelder aus der Liste ''Reportspalten'' miteinander kombinieren (Tabellenfelder sind erkennbar an den [Klammern]) kann beliebig Klammern setzen und alle einfachen Rechenoperatoren über die Tastatur eingeben.
+
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_03b.png}
+\end{center}
+
+Bei ''CalcField'' muss man aber bedenken, dass die in der Datenbank gespeicherten Ganzahlen bei der Verwendung in ''CalcField'' nicht automatisch in ihre korrekten Werte transformiert werden. Darum muss hier manuell ein ''/ 100'' oder ''/ 10000'' in die Formel mit aufgenommen werden.
+
+
+\subsection{Filter}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_04.png}
+\end{center}
+
+Im TAB Filter werden alle Tabellenfelder angezeigt die vorher im TAB ''Spalten'' in der Liste ''Reportspalten'' enthalten waren und man kann verschiedene Einschränkungen festlegen. Dabei kann man harte Filter festlegen oder solche die erst zur Laufzeit vom Anwender manuell vorgegeben werden sollen. Werden Filter erst zur Laufzeit, also wenn der Report ausgeführt wird, erkennt man daran, dass ein Filterkriterium haben das in eckigen Klammern steht [Feldname].
+Auch hier mann man verschiedene Klammern setzen und die verschiedenen Filter mit UND oder ODER verknüpfen.
+
+\subsection{Sortierung}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_05.png}
+\end{center}
+
+Im TAB Sortierung gilt das Selbe wie im TAB Filter. Es gibt eine Liste mit möglichen Tabellenfeldern und eine Liste in der die Felder stehen nach denen am Ende sortiert werden soll. Die Reihenfolge der Felder in der Liste ''Sortierung'' und deren Sortierausprägung (Aussteigend oder Absteigend) jeben am Ende die Reihenfolge der ausgegebenen Informationen fest.
+
+\subsection{Gruppierung}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_06.png}
+\end{center}
+
+Hier kann man festlegen ob der Report nach bestimmten Feldern gruppiert werden soll und welche Felder dann im Report gezählt, summiert, Minimumwert, Maximumwert oder Durchschnittswert ermittelt und ausgegeben werden soll.
+
+Da dieses Thema nicht trivial ist, bitte ich darum sich das mitgelieferte Beispiel anzuschauen. Ob diese Funktion in MoneyControl überhaupt benötogt wird, kann ich derzeit abschliessend so noch nicht beurteilen, da diese Funktion ganz neu hinzugekommen und von mir noch nicht ausreichend mit praktischen Beispielen verwendet wurde.
+
+
+Die Gruppierung wird nur aktiv, wenn man dies oben auswählt und es werden alle sichtbaren Felder aus dem TAB Spalten in diese Gruppierung mit eingebunden. Dies ist in SQL auch nicht anders möglich.
+
+\subsection{Parameter}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_07.png}
+\end{center}
+
+Diese Seite wird dynamisch zusammengebaut und zeigt alle zur Laufzeit festzulegenden Filter an. Also Filter die NICHT fest sind. So kann man z.B. einen Report definieren in dem nach Kategorie gefiltert wird. Muss aber nicht für jede Kategorie nach derm man filtern möchte einen eigenen Report anlegen, sondern wenn man den Report im TAB ''Allgemein'' über ''Ausführen'' startet, dann wird man auf den TAB ''Parameter'' geleitet, kann dort seine Wunschkategorie erfassen und dann den Report über ''Report ausführen'' endgültig ausführen.
+
+\subsection{Ergebnis}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_09.png}
+\end{center}
+
+Im TAB Ergebnis wird das Reportergebnis in Listform angezeigt. Man kann dieses Ergebnis dann entweder als Textdatei exportieren oder zum Drucken schicken.
+
+\subsection{SQL}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/MSQL/MSQL_08.png}
+\end{center}
+
+Im TAB ''SQL'' kann man dann den zum Einsatz gekommenen SQL-Code sehen. Das ist hin und wieder für Analyse sinnvoll oder wenn man Hilfe vom Entwickler benötigt.
+
+
+\newpage
+\subsection{Anmerkungen}
+
+Folgendes ist bei LIKE als Operator zu beachten:
 
 \begin{compactitem} 
 \item \%LikeText\% = Vor ''LikeText'' und nach ''LikeText'' 
@@ -1345,7 +1552,9 @@ ist beliebiger Text möglich
 \item \%LikeText = Der Suchtext endet mit ''LikeText''
 \item LikeText\% = Der Suchtext beginnt mit ''LikeText''
 \end{compactitem}
-\end{compactitem}
+
+Darüber hinaus kann MSQL nicht alle SQL-Möglichkeiten abbilden und dem Endanwender zur Verfügung stellen. Die häufigsten und grundlegendsten Funktionalitäten sind aber eingebaut. Somit ist MSQL bereits ein sehr mächtiges Werkzeug um Daten neben den üblichen Möglichkeiten von MoneyControl anzuzeigen und auszuwerten.
+
 
 \newpage
 \section{Druckfunktionen}
@@ -1358,7 +1567,7 @@ implementiert. Es können folgende Tabellen ausgedruckt werden:
 \item[-] Tabellen im Ergebnissfenster
 \item[-] Tabellen im Analysefenster
 \item[-] Tabellen aus MSQL Result
-\item[-] Tabellen im MWSt-Auswertungsfenster
+\item[-] Tabellen in Kategorie-Auswertung
 \item[-] Tabellen im Fenster ''Gelöschte Datensätze''
 \end{compactitem} 
 Dabei gibt es noch einige Kleinigkeiten zu beachten. Die Tabellen 
@@ -1371,11 +1580,7 @@ Jedes Blatt erhält eine Überschrift und ab der Seite 2 eine
 Seitennummerierung. Danach folgt jeweils der Tabellenheader und 
 danach der Teil der Tabellen, der auf die aktuelle Seite paßt. 
 Die Tabellenbreite wird nicht auf die Blattbreite gezoomt/angepasst, 
-sondern am Blattrand abgeschnitten. über die ''Größe''-Einstellung 
-im Menüpunkt ''Ablage - Papierformat'' kann man die Ausdrucke 
-auch so anpassen, dass die gesamte Tabelle auf das Blatt passt. 
-Die Druckereinstellungen muss jeder Anwender an seine eigenen 
-Bedürfnisse anpassen.
+sondern am Blattrand abgeschnitten. über das macOS eigene Druckmenü können die dort möglichen Anpassungen vorgenommen werden.
 
 \section{Sonstige Funktionalitäten}
 \begin{compactitem} 
@@ -1385,15 +1590,14 @@ zu exportieren und auch wieder zu importieren. Beim Import aus
 einer Textdatei werden alle Datenbankeinträge zuerst gelöscht 
 und dann wieder mit den importierten Daten gefüllt.
 \item Alle Zahlen werden in der Datenbank als Integer-Zahlen gespeichert. 
-Die Integerzahlen können Werte von -2147483647 bis 2147483648 
+Die Integerzahlen können Werte von -9.223.372.036.854.775.808 bis 9.223.372.036.854.775.807
 speichern. Somit stehen fuer alle Werte mit 2 Nachkommastellen 
-Werte bis zu einer Grösse von -21.474.836,47 bis 21.474.836,48. 
-Bei Werten mit 4 Nachkommastellen werden Werte von -214.748,3647 
-bis 214.748,3648 unterstützt. (3 Nachkommastellen = Werte von 
--2.147.483,647 bis 2.147.483,648) Da es sich bei MoneyControl 
+Werte bis zu einer Grösse von -92.233.720.368.547.758,08 bis 92.233.720.368.547.758,07. 
+Bei Werten mit 4 Nachkommastellen werden Werte von -922.337.203.685.477,5808
+bis 922.337.203.685.477,5807 unterstützt. Da es sich bei MoneyControl 
 um eine Anwendung für Privatpersonen handelt sollten diese 
 Werteumfänge ausreichen.
-\item Stück/Nennwert bei Depotbewegungen werden als Integer mit 64Bit verarbeitet und mit 4 Stellen nach dem Komma. Das entspricht Werten von -922.337.203.685.478,0000 bis 922.337.203.685.478,0000.
+\item Stück/Nennwert bei Depotbewegungen werden als Integer mit 64Bit verarbeitet und mit 4 Stellen nach dem Komma. Das entspricht Werten von -922.337.203.685.477,5808 bis 922.337.203.685.477,5807.
 \item Bei den Fenstern ''Buchungen'', ''Depot'', ''Ergebnisse'', ''Analyse'' 
 und ''MSQL Result'' finden oft auch Berechnungen im Hintergrund 
 statt. Sobald Arbeiten im Hintergrund stattfinden wird dies entweder 
@@ -1406,7 +1610,7 @@ der beiden Dinge zu tun, wird mit einem Warnton und der Nichtbefolgung
 des Befehls angezeigt.
 \item In der Datei ''Voreinstellungen'' werden die Voreinstellungen 
 gespeichert, die Größe und die Position des Fensters ''Buchungen'', ''Analyse'', ''Ergebnisse'', ''FastKurse'', ''MwSt'' und ''Depot'' und die zuletzt geöffnete Datenbank.
-\item Wurde die BackUp-Funktionalität aktiviert, dann legt das Programm automatisch einen neuen Unterordner ''BackUp'' an und speichert dort die BackUp-Dateien ab.
+\item Wurde die BackUp-Funktionalität aktiviert, dann legt das Programm automatisch einen neuen Unterordner ''Support/BackUp'' an und speichert dort die BackUp-Dateien ab.
 \item Bei der einfachen Depotverwaltung muss folgendes beachtet 
 werden. Bei Käufen und Verkäufen die einen Vorzeichenwechsel 
 im Bestand eines Wertpapieres hervorrufen, ist darauf zu achten, 
@@ -1426,33 +1630,9 @@ hat.
 auch die Gebühren, was dazu führt, dass ein WP-Kauf immer 
 einen realisierten Verlust mit sich bringt, da die Gebühren 
 sofort in die realisierte P\&L einfliessen.
-\item Alle Basisdaten (Konten, Kategorien, KategorieGruppen, Dauerauftrage, Konto\-Arten, Konto\-Gruppen,  MWSt etc) können mit der Maus in Ihrer Reihenfolge neu sortiert werden oder per Contextual Menü wieder alphabetisch sortiert werden.
+\item Alle Basisdaten (Konten, Kategorien, KategorieGruppen, Dauerauftrage, Konto\-Arten, Konto\-Gruppen,  MWSt etc) können mit der Maus in Ihrer Reihenfolge neu oder per Contextual Menü wieder alphabetisch sortiert werden.
 \end{compactitem} 
 
-
-\newpage
-\section{Thema Performance}
-Beim Thema Performance scheiden sich immer wieder die Vorstellungen und Wünsche. Für mich als Entwickler gibt es hier 3 Betrachtungsweisen. Dinge, die ich beeinflussen kann, solche die ich nicht beeinflussen kann und dann gibt es noch die, die im Gegensatz zu Funktionalitätswünschen stehen.
-
-Nicht beeinflussen kann ich die Grundperformance von Applikationen, die mit RealBasic erzeugt werden können. Im Gegensatz dazu kann ich schlechte Programmierung und nicht performante Programmierung beeinflussen. Im Rahmen der mir zur Verfügung stehenden Möglichkeiten, bin ich schon seit einer der ersten Version bestrebt immer wieder aus dem Programmcode das Optimum heraus zu kitzeln. In wieweit mir das gelingt, ist nur schwer zu beurteilen, aber der Sourcecode von MoneyControl wird immer wieder auf Optimierungsmöglichkeiten hin von mir untersucht. Warum?\newline
-Ganz einfach. Ich bin selber sehr aktiver Benutzer von MoneyControl mit einem Datenbestand vom 01.01.1998 bis heute. Dabei wurde die Schwelle der 5000 Buchungssätze schon weit überschritten (Stand: 27.04.2006 9.381 Buchungssätze). Als Computer nutze ich derzeit einen iMac DC/2GHz und ein iBook G3/900. Das iBook ist nicht mehr die neueste Rechnergeneration. Performance liegt also in meinem ureigensten Interesse. Aus diesem Grund widme ich mich immer wieder von Zeit zu Zeit intensiv diesem Thema.
-
-Dann gibt es noch ein weiteres ''Performanceproblem''. Der Konflikt zwischen mehr Funktionalität zu Lasten von Performance. Es ist nicht möglich, dass eine Überprüfung sämtlicher Konten auf Überziehungen ohne Performancereduktion bei der Darstellung vonstatten gehen kann. Mit anderen Worten keine Überziehungsprüfung bedeutet schnelleres MoneyControl. Hier hat also der Anwender die Möglichkeit selber zu entscheiden, wo er seine Prioritäten setzen möchte. MoneyControl gibt diese Möglichkeit an einigen Stellen über die Voreinstellungen in die Hand des Anwenders. \newline Folgende Punkte kosten z.B. Performance:
-
-\begin{compactitem} 
-\item[-]Größe und Position der ''Haupt''-Fenster merken (Bewertung: eher zu vernachlässigen)
-\item[-]Mehrspaltige Tabellen/Listen abwechselnd farblich hinterlegen (Bewertung: gering)
-\item[-]In Listansichten negative Werte in roter Farbe darstellen (Bewertung: gering) 
-\item[-]Im Buchungsfenster heutiges Datum in grüner Farbe darstellen (Bewertung: gering) 
-\item[-]Einzahlungsfeld bei Eingabe in Auszahlungsfeld im Buchungsfenster bei TAB überspringen (Bewertung: eher zu vernachlässigen)
-\item[-]Fensterhintergrund in Standard MacOS X (Bewertung: eher zu vernachlässigen)
-\item[-]Kontostände von Eigenkonten auf Überziehungen prüfen (Bewertung: hoch bis sehr hoch)
-\item[-]Warnen wenn Buchunsdatumeingabe mehr als X Monate zurück liegt (Bewertung: gering bis mittel) 
-\end{compactitem}
-
-Seit der Version 2.1.0 kann MoneyControl auch Budgets verwalten und auswerten. Sollte diese Auswertung permanent bei/nach jeder Eingabe erfolgen, würde das zu einer weiteren Performancereduktion führen. Aus diesem Grund werden Budgets nur in der Analyseansicht ausgewertet und angezeigt.
-
-Ein weiterer Performancefresser sind Programmabstürze. Natürlich treten diese hin und wieder auf, auch wenn dahinter noch nicht einmal ein Fehler in MoneyControl steckt. Solche Abstürze führen dazu, dass die Datenbank nicht sauber geschlossen wird. Bei einem erneuten Programmstart und der damit verbundenen Öffnung der Datenbankdatei werden diese ''Unsauberkeiten'' korrigiert. Dies kostet dann Zeit, sollte aber bei einem weiteren Programmstart wieder behoben sein. Sollte es, aus welchen Gründen auch immer, trotzdem zu Ungereimtheiten in den Daten kommen, dann ist es möglich, dass der Datenbankindex sich unreparabel verbogen hat (hatte ich bisher seit Version 1.5.0 noch nie). Dann kann man die Datenbank dazu zwingen den Index neu aufzubauen und anzulegen, indem man einfach im Ordner der Datenbank die Datei ''DatenbankName'' + ''.ind'' löscht. Währenddessen darf MoneyControl nicht laufen.
 
 \newpage
 \section{Konfigurationshilfen \& Beispiele}
@@ -1764,14 +1944,7 @@ Alle MacOS Versionen für Intel-Prozessoren oder Apple-Prozessoren werden moment
 
 
 \section{Lizenz}
-Sie dürfen MoneyControl gerne auf Ihrem Mac (Zuhause oder im 
-Büro, z.B. iMac) und auf einem tragbaren Mac (z.B. iBook) benutzen. 
-Natürlich dürfen Sie das Programm weiterverkaufen oder verschenken, 
-aber auch nur, wenn Sie das Programm als Komplettpaket (Programm, 
-Dokumentationen, Beispieldateien und Startdateien) weitergegeben 
-und das Programm danach nicht mehr einsetzen. Kopien - außer 
-einer Sicherheitskopie für Ihren Tresor - dürfen nicht gemacht 
-werden.
+Sie dürfen MoneyControl auf jedem ihrer Computer installieren und benutzen.
 
 \textbf{MoneyControl}\textsuperscript{\textregistered} - Alle Rechte vorbehalten. Das Programm 
 und sein Quellcode unterliegen dem deutschen Urheberrecht. Jegliche 
