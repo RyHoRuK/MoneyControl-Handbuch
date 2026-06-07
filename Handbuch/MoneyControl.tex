@@ -1555,6 +1555,7 @@ ist beliebiger Text möglich
 
 Darüber hinaus kann MSQL nicht alle SQL-Möglichkeiten abbilden und dem Endanwender zur Verfügung stellen. Die häufigsten und grundlegendsten Funktionalitäten sind aber eingebaut. Somit ist MSQL bereits ein sehr mächtiges Werkzeug um Daten neben den üblichen Möglichkeiten von MoneyControl anzuzeigen und auszuwerten.
 
+Bei Fragen zu MSQL können Sie sich auch gerne an den Entwickler von MoneyControl wenden.
 
 \newpage
 \section{Druckfunktionen}
@@ -1597,7 +1598,7 @@ Bei Werten mit 4 Nachkommastellen werden Werte von -922.337.203.685.477,5808
 bis 922.337.203.685.477,5807 unterstützt. Da es sich bei MoneyControl 
 um eine Anwendung für Privatpersonen handelt sollten diese 
 Werteumfänge ausreichen.
-\item Stück/Nennwert bei Depotbewegungen werden als Integer mit 64Bit verarbeitet und mit 4 Stellen nach dem Komma. Das entspricht Werten von -922.337.203.685.477,5808 bis 922.337.203.685.477,5807.
+\item Stück/Nennwert bei Depotbewegungen werden als Integer verarbeitet und mit 4 Stellen nach dem Komma. Das entspricht Werten von -922.337.203.685.477,5808 bis 922.337.203.685.477,5807.
 \item Bei den Fenstern ''Buchungen'', ''Depot'', ''Ergebnisse'', ''Analyse'' 
 und ''MSQL Result'' finden oft auch Berechnungen im Hintergrund 
 statt. Sobald Arbeiten im Hintergrund stattfinden wird dies entweder 
@@ -1637,288 +1638,87 @@ sofort in die realisierte P\&L einfliessen.
 \newpage
 \section{Konfigurationshilfen \& Beispiele}
 
-Hier können Hilfen und Anleitungen gefunden werden, zu immer wieder auftretenden Fragen und Problemen. Da die Kursabfrage Online bisher die meisten Fragen aufgeworfen und die größten Verwirrungen hervorgebracht hat, wird damit angefangen. Gerne wird dieser Gliederungspunkt sowie auch andere Stellen der Dokumentation erweitert, soweit Ihnen hierzu Fragen oder Anregungen einfallen.
-
 \subsection{Kurse Online abfragen}
 \subsubsection{Setup Online-Anbieter}
 
-\includegraphics[width=185mm, height=121mm]{Bilder/Beispiele/OnlineAnbieter.jpg}
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Beispiele/OnlineAnbieter.png}
+\end{center}
 
-In meinen eigenen MoneyControl-Einstellungen verwende ich derzeit 5 Onlineanbieter oder 5 OnlineAnbieter-Setups. Das Finden von Setups für Onlineanbieter ist nicht sehr einfach. Sollten Sie hierbei Hilfe benötigen und das Setup nicht bei den folgenden 5 sein, dann wenden Sie sich bitte an den Entwickler von MoneyControl. Ich gebe gerne Hilfestellungen beim Finden des richtigen Setups.
+
+In meinen eigenen MoneyControl-Einstellungen verwende ich derzeit verschiedene Onlineanbieter und OnlineAnbieter-Setups. Das Finden von Setups für Onlineanbieter ist nicht sehr einfach. Sollten Sie hierbei Hilfe benötigen und das Setup nicht bei den folgenden sein, dann wenden Sie sich bitte an den Entwickler von MoneyControl. Ich gebe gerne Hilfestellungen beim Finden des richtigen Setups.
 
 \begin{itemize} 
 \item[-]Comdirekt für Aktien und Bonds
 \begin{compactitem} 
 \item Name --\texttt{>} Comdirekt
-\item URL --\texttt{>} http://isht.comdirect.de/html/detail/main.html?sSym=
-\item Erste Information zum Trennen --\texttt{>} Aktuell
+\item URL --\texttt{>} https://www.comdirect.de/inf/aktien/detail/uebersicht.html?ID\_NOTATION=
+\item Erste Information zum Trennen --\texttt{>} <meta itemprop=''description" content=''Typ: Aktie
 \item Wie oft kommt TrennerEins vor --\texttt{>} 1
-\item Dezimaltrenner = Punkt --\texttt{>} nicht aktiviert
-\item TrennerEins --\texttt{>} \texttt{<}td align="right" class="fSmall"\texttt{>}
-\item TrennerZwei --\texttt{>} \texttt{<}/TD\texttt{>}
+\item Dezimaltrenner = Punkt --\texttt{>} aktiviert
+\item TrennerEins --\texttt{>} Kurs:
+\item TrennerZwei --\texttt{>} Stand:
 \end{compactitem}
 
+\newpage
 \item[-]Comdirekt für Fonds
 \begin{compactitem} 
-\item Name --	exttt{>} Comdirekt Fonds
-\item URL --	exttt{>} http://isht.comdirect.de/html/detail/main.html?sSym=
-\item Erste Information zum Trennen --\texttt{>} <td height="16"
+\item Name -- \texttt{>} Comdirekt Fonds
+\item URL --	\texttt{>} https://www.comdirect.de/inf/fonds/detail/uebersicht.html?ID\_NOTATION=
+\item Erste Information zum Trennen --\texttt{>} <meta itemprop="description" content="Typ: Fonds
 \item Wie oft kommt TrennerEins vor --\texttt{>} 1
 \item Dezimaltrenner = Punkt --\texttt{>} nicht aktiviert
-\item TrennerEins --\texttt{>} "bgYellow"\texttt{>}\texttt{<}b\texttt{>}
-\item TrennerZwei --\texttt{>} \texttt{<}/b\texttt{>}\texttt{<}/td\texttt{>}
+\item TrennerEins --\texttt{>} Kurs:
+\item TrennerZwei --\texttt{>} Stand:
 \end{compactitem}
 
-\item[-]Handelsblatt für Währungen
+\item[-]WallstreetOnline Währungen
 \begin{compactitem} 
-\item Name --\texttt{>} Handelsblatt
-\item URL --\texttt{>} http://www.handelsblatt.com/hbiwwwangebot?\\
-fn=relhbi\&sfn=buildhbi\&GOPAGE=200007,200243\&bt=0\&SH=0\& (Achtung das ist eine URL ohne Leerzeichen, Zeilenumbrüchen etc.)
-\item Erste Information zum Trennen --\texttt{>} (\$\$SHORTNAME\$\$)
-\item Wie oft kommt TrennerEins vor --\texttt{>} 3
-\item Dezimaltrenner = Punkt --\texttt{>} aktiviert
-\item TrennerEins --\texttt{>} align="right"\texttt{>}
-\item TrennerZwei --\texttt{>} \texttt{<}/td\texttt{>}
+\item Name --\texttt{>} WallstreetOnline Währungen
+\item URL --\texttt{>} https://www.wallstreet-online.de/devisen/
+\item Erste Information zum Trennen --\texttt{>} <script type=''application/ld+json''>\{
+\item Wie oft kommt TrennerEins vor --\texttt{>} 2
+\item Dezimaltrenner = Punkt --\texttt{>} nicht aktiviert
+\item TrennerEins --\texttt{>} \{"csvw:value'': ''
+\item TrennerZwei --\texttt{>} csvw:primaryKey
 \end{compactitem}
 
-\item[-]Yahoo EUR für Euro-Werte
+\item[-]Comdirekt für Währungen
 \begin{compactitem} 
-\item Name --\texttt{>} Yahoo EUR
-\item URL --\texttt{>} http://de.finance.yahoo.com/q?s=
-\item Erste Information zum Trennen --\texttt{>} Letzter Kurs
+\item Name --\texttt{>} Comdirekt Währungen
+\item URL --\texttt{>} https://www.comdirect.de/inf/waehrungen/detail/uebersicht.html?ID\_NOTATION=
+\item Erste Information zum Trennen --\texttt{>} Kursdaten
 \item Wie oft kommt TrennerEins vor --\texttt{>} 1
 \item Dezimaltrenner = Punkt --\texttt{>} nicht aktiviert
-\item TrennerEins --\texttt{>} border=0\texttt{>}
-\item TrennerZwei --\texttt{>} \texttt{<}/B\texttt{>}
+\item TrennerEins --\texttt{>} \texttt{<}div class=''realtime-indicator'' aria-label=''Echtzeitwert''\texttt{>}
+\item TrennerZwei --\texttt{>} \texttt{<}/div\texttt{>}
 \end{compactitem}
 
-\item[-]Yahoo US für US-Werte
-\begin{compactitem} 
-\item Name --\texttt{>} Yahoo US
-\item URL --\texttt{>} http://finance.yahoo.com/q?s=
-\item Erste Information zum Trennen --\texttt{>} Last Trade:
-\item Wie oft kommt TrennerEins vor --\texttt{>} 1
-\item Dezimaltrenner = Punkt --\texttt{>} aktiviert
-\item TrennerEins --\texttt{>} \texttt{<}BIG\texttt{>}\texttt{<}B\texttt{>}
-\item TrennerZwei --\texttt{>} \texttt{<}/B\texttt{>}
-\end{compactitem}
 \end{itemize}
 
 \subsubsection{Finden \& Auswerten von Aktien}
 
-\includegraphics[width=185mm, height=105mm]{Bilder/Beispiele/Wertpapiere.jpg}
 
-Das Wertpapier-Setup wie auf obigem Bild gezeigt wird nun anhand eines Beispiels mit ScreenShots demonstriert.
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Beispiele/Wertpapiere.png}
+\end{center}
 
-\paragraph{Entscheidend ist die Frage ''Wie kommt man zum Online Code bei Comdirect''?}
-
-Gibt man in einem Browser \href{http://www.comdirect.de}{\texttt{http://www.comdirect.de}} ein, erscheint folgende Seite
-
-\includegraphics[width=185mm, height=172mm]{Bilder/Beispiele/Comdirect1.jpg}
-
-Links oben kann man folgendes sehen
-
-\includegraphics[width=52mm, height=12mm]{Bilder/Beispiele/Comdirect2.jpg}
-
-dort gibt man z.B. Apple ein und drückt dann Return
-
-\includegraphics[width=53mm, height=15mm]{Bilder/Beispiele/Comdirect3.jpg}
-
-danach sieht man folgendes Im Browser
-
-\includegraphics[width=185mm, height=172mm]{Bilder/Beispiele/Comdirect4.jpg}
-
-Nachdem man sich hier für einen Link entschieden hat (z.B. Apple Computer Inc. Frankfurt) sieht man im Browser folgendes
-
-\includegraphics[width=185mm, height=176mm]{Bilder/Beispiele/Comdirect5.jpg}
-
-Leider arbeitet Comdirect hier mit Frames und man kann in der ''Adresszeile'' nichts verwertbares finden. Darum einfach per Ctrl-Mausklick in den Fensterteil klicken in dem man den Scrollbalken sieht oder direkt neben das fette APPLE COMPUTER INC und ''Frame in neuem Tab öffnen'' auswählen. Danach sollte man im neuen TAB folgendes Fenster sehen.
-
-\includegraphics[width=185mm, height=163mm]{Bilder/Beispiele/Comdirect6.jpg}
-
-In diesem Fenster kann man nun in der ''Adresszeile'' folgenden Text sehen
-\begin{quote}http://isht.comdirect.de/html/detail/main.html?sSym=APC.FSE\&sTerm=Apple\&sCat=STK\end{quote}
-aus dem sich nun der Online Code ablesen läßt (eigentlich auch das Setup des Onlineanbieters). Für Apple ist der Online Code ''APC.FSE'', das dann wiederum in MoneyControl eingetragen wird.
-
-\newpage
-\paragraph{Entscheidend ist die Frage ''Wie kommt man zum Online Code bei Yahoo''?}
-
-Gibt man in einem Browser \href{http://finance.yahoo.com}{\texttt{http://finance.yahoo.com}} ein, erscheint folgende Seite
-
-\includegraphics[width=185mm, height=86mm]{Bilder/Beispiele/YahooUS1.jpg}
-
-Hier gibt man einfach das gesuchte Wertpapier links neben den Button ''GO'' ein und drückt ''GO''. Als Beispiel wurde hier wiederum Apple verwendet. Das Ergebnis nach dem ''GO'' war folgende Seite.
-
-\includegraphics[width=159mm, height=163mm]{Bilder/Beispiele/YahooUS2.jpg}
-
-Nun kam zwar eine Fehlermeldung, aber die Einstellungen ''Type'' und ''Market'' stimmen bereits. So muss man nur noch ''Look Up'' drücken. Danach sieht man folgendes um Browser.
-
-\includegraphics[width=185mm, height=134mm]{Bilder/Beispiele/YahooUS3.jpg}
-
-Danach habe ich mich für AAPL entschieden und auf den Link hierzu gedrückt. Dadurch gelangte ich auf folgende Seite.
-
-\includegraphics[width=185mm, height=127mm]{Bilder/Beispiele/YahooUS4.jpg}
-
-In diesem Fenster kann man nun in der ''Adresszeile'' folgenden Text sehen
-\begin{quote}http://finance/yahoo.com/q?s=AAPL\&d-t\end{quote}
-aus dem sich nun der Online Code ablesen läßt (eigentlich auch das Setup des Onlineanbieters). Für Apple ist der Online Code ''AAPL\&d-t'', das dann wiederum in MoneyControl eingetragen wird. Hier ist noch zu beachten, dass der Kurs in US\$ Kurs ist. So sollte man im Setup für Wertpapiere die Währung US\$ auswählen.
+Auf der Seite für Wertpapiere wird im Feld ''letzter Kurs'' entweder der manuell eingepflegte Kurs angezeigt oder der letzte Online abgefragte. Über den Button ''Online Code prüfen'' wird die verknüpfte Internetseite versucht aufzurufen 
 
 \subsubsection{Finden \& Auswerten von Fonds}
 
 Bei Fonds kann man die selbe Vorgehensweise anwenden wie bei Wertpapieren. Nur benötigt man bei Comdirekt ein anderes OnlineSetup des Onlineanbieters (siehe oben). Das Finden des ''Online Codes'' entspricht aber ansonsten der obigen Vorgehensweise.
 
-%\subsubsection{Finden \& Auswerten von Währungskursen}
-%Hier gibt es ebenso wie bei Wertpapieren und Fonds verschiedene Wege. Zum einen kann man sich bei Yahoo am Vorgehen von Aktien orientieren oder man nutzt die Seiten vom \href{http://www.handelsblatt.com}{\texttt{Handelsblatt}}. Das notwendige OnlineAnbieter-Setup wurde bereits oben beschrieben.
-
-
-
-
-
-
-\newpage
-\subsection{Beispiel für die Anlage eines MSQL-Reports}
-
-\subsubsection{Aufgabenstellung}
-
-Es soll ein einfacher Report geschrieben werden, der für einen zu definierenden Zeitraum und eine festzulegende Kategorie alle Buchungssätze anzeigt.
-
-Reportergebnisse:
-\begin{compactitem}
-\item[-]Buchungsdatum
-\item[-]Herkunftskonto (Name)
-\item[-]Zielkonto (Name)
-\item[-]Kategorie (Name)
-\item[-]Betrag
-\item[-]Kommentar
-\end{compactitem}
-
-Übergabeparameter:
-\begin{compactitem}
-\item[-]Kategorie (Name)
-\item[-]Anfangsdatum
-\item[-]Enddatum
-\end{compactitem}
-
-\subsubsection{Umsetzung Reportbestandteile}
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_01.jpg}
-
-Unten links stehen die Tabellennamen die es in der Datenbank gibt. Wählen Sie Buchungen aus. Daraufhin werden links oben die Felder der Datenbanktabelle angezeigt.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_02.jpg}
-
-Die Felder, die man sehen möchte (BDatum, Betrag, Kommentar und Deleted), jeweils anklicken und durch ''Hinzufügen'' in die Abfrage mit aufnehmen.
-
-\subsubsection{Tabellenreferenzen nutzen und auflösen}
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_03.jpg}
-
-Man kann nun sehen (Ersichtlich am Pfeil Kategorie\_ID-\texttt{>}Kategorien), dass Ziel\_Konto, Herk\_Konto und Kategorie\_ID in einer Verknüpfung dargestellt werden. Dahinter steht die Referenztabelle. Wenn man nun auf eine Zeile klickt (Bereich unten Links = Tabellennamen) springt MSQL automatisch in diese Tabelle und zeigt in der Listbox links oben die Felder in dieser Tabelle an. Man wählt nun  Kategorie\_ID -\texttt{>}Kategorien aus und dann oben den Kategorie\_Namen und füge ihn hinzu. 
-
-Was man nun gemacht hat ist folgendes:
-
-\begin{compactitem}
-\item[-] Es wurde eine Einstiegstabelle für den Report definiert (Buchungen).
-\item[-] Es wurden Felder aus der Tabelle für den Report ausgewählt.
-\item[-] Die Datenbanktabelle verfügt über Verknüpfungen zu anderen Datenbanktabellen. Dargestellt durch einen Pfeil.
-\item[-] Um nun von Datenbanktabelle (Buchungen) eine Ebene tiefer zu gelangen hat man die Datenbanktabelle ''Kategorien'' ausgewählt.
-\item[-] Aus den angezeigten Datenbankfelder wurde Kategorie\_Name dem Report hinzugefügt
-\item[-] Um nun wieder in die Tabelle ''Buchungen'' zu gelangen, muss man wieder eine Ebene zurück gehen, was mit dem Button ''Zurück'' erreicht wird.
-\end{compactitem}
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_04.jpg}
-
-Danach klickt man auf ''Zurück'' und wählt unten links Herk\_Konto-\texttt{>}Konten an und im oberen Bereich daraufhin Konto\_Name und ''Hinzufügen''.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_05.jpg}
-
-Wieder ''Zurück'', auf Ziel\_Konto-\texttt{>}Konten unten links klicken und wiederum Konto\_Name auswählen und ''Hinzufügen''.
-
-\subsubsection{Report formatieren}
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_06.jpg}
-
-Nun kann man dem Konto\_Name 2 mal sehen. Das ist sehr unschön, weil man nicht weiss was dahinter steckt. Darum einfach einen der beiden Einträge (rechts oben) auswählen. Dann kann man diesen Eintrag bearbeiten und Update drücken. Zur Auswahl steht der Name in der Ansicht, das Feldformat (nur bei Zahlen), die Feldbreite, Soll nach diesem Feld sortiert werden (None, Asc, Desc), soll es angezeigt werden (visible, hide) und wie soll die Spalte ausgerichtet werden (Default, right, left, center). 
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_07.jpg}
-
-Wir wollen im Augenblick hier einfach nur Konto\_Name durch ZielKonto ersetzen.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_08.jpg}
-
-Nun überarbeiten wir alle Felder nach unserem Geschmack. Das Feld ''BDatum'' ist unser Sortierkriterium. Es sollen alle Datensätze nach dem Buchungsdatum aufsteigend sortiert angezeigt werden. Das Ergebnis ist in folgendem Bild zu sehen.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_09.jpg}
-
-\subsubsection{Rechenfelder (=CalcFeld) nutzen}
-
-Nun fehlen noch wichtige Dinge. MoneyControl legt alle Beträge als Integer-Werte ab. Darum sind die Beträge um den Faktor 100  zu gross. Also müssen wir ein CalcFeld hinzufügen. Den Button CalcFeld anklicken. Es geht ein Fenster auf in dem man entweder wild Formeln eingeben kann oder man kann ein Feld im PopupMenü (hier werden nur Zahlenfelder aus der bisherigen Auswahl für den Report angezeigt) auswählen (hier Betrag) und dieses dann manuell mit einer Rechenformel versehen. Das sieht dann wie folgt aus: 
-
-\includegraphics[width=128mm, height=50mm]{Bilder/MSQL-Beispiel/MSQL_10.jpg}
-
-Wichtig ist hier, dass man durch 100.00 teilt. Teilt man nur durch 100, dann rechnet die Datenbank intern Integerwert\/Integerwert = Integerwert, somit würden die Nachkommastellen unterdrückt werden. Mit der angezeigten Formel rechnet die Datenbank intern Integerwert\/Floatwert = Floatwert und aus 5012 wird 50,12.
-
-Nachdem das CalcFeld-Fenster mit ''OK'' wieder verlassen wurde, sieht unser MSQL-Fenster wie folgt aus.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_11.jpg}
-
-\newpage
-Das CalcFeld wird nun noch überarbeitet und bekommt als Feldname Ansicht ''Betrag''.  Darüber hinaus verschieben wir das Feld an die Stelle, an der wir es später gerne sehen möchte. Dass es ''Rechenfeld'' ist ist in der Liste rechts oben anhand der Spalte Calc.
-
-Die Felder Deleted und Betrag (Aus der Datenbank) sind nur für die Abfrage relevant, sollen aber in der Ergebnisansicht nicht angezeigt werden. Deshalb wählen wir beide Felder aus und setzen sie auf ''hide''. Nach einem ''Update'' nach jeder Anpassung sieht unser MSQL-Fenster wie folgt aus.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_12.jpg}
-
-Jetzt enthält der Report alle Bestandteile, die wir gerne sehen möchte. Nun fehlen nur noch die Rahmenparameter. Hierzu benutzen wir den Button ''Restrictions''.
-
-\newpage
-\subsubsection{Restrictions}
-
-\includegraphics[width=134mm, height=61mm]{Bilder/MSQL-Beispiel/MSQL_13.jpg}
-
-Zuerst soll uns der Report fragen für welche Kategorie die Auswertung erstellt werden soll. Was hierfür zu machen ist, kann dem obigen Bild entnommen werden.
-
-\includegraphics[width=134mm, height=61mm]{Bilder/MSQL-Beispiel/MSQL_14.jpg}
-
-Dann möchten wir nur die Buchungen sehen, die nicht als ''Deleted'' in der Datenbank markiert sind.
-
-Darüber hinaus soll auch noch ein Anfangs- und ein Enddatum angegeben werden.
-
-\includegraphics[width=134mm, height=61mm]{Bilder/MSQL-Beispiel/MSQL_15.jpg}
-
-\includegraphics[width=134mm, height=61mm]{Bilder/MSQL-Beispiel/MSQL_16.jpg}
-
-Der Rahmenparameter für ''Deleted'' ist statisch und ist für den Report immer gesetzt. Die Rahmenparameter Kategorie\_Name, Anfangsdatum und Enddatum sind dynamisch und werden bei jeder Reporterstellung abgefragt. Was darunter zu verstehen ist, werden Sie später noch sehen.
-
-MSQL unterstützt AND und OR verknüpfte Rahmenparameter, kann Klammern verwenden und unterscheidet zwischen festen Rahmenparameter, dynamischen Rahmenparameter und datenbankinternen Rahmenparameter (= Ein Datenbankfeld wird mit einem anderen Verglichen).
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_17.jpg}
-
-Nun ist der Report komplett erstellt. Um ihn abspeichern zu können, muss man noch einen Namen ''Titel'' vergeben und kann dann mit dem Button ''Speichern'' oder ''Speichern unter'' den Report sichern.
-
-\newpage
-\subsubsection{Report ausführen und Ergebnis erstellen}
-
-Wird der Button ''Ausführen'' gedrückt, dann erscheint folgendes Bild. Die Werte Krankenversicherung und das Anfangs- und Enddatum wurden bereits eingegeben. Bei Datenbankfeldern die einen Text gespeichert haben, bietet MSQL das selbe Autovervollständigen an, wie man es in MoneyControl auch schon bei den Konten oder Kategorien im Buchungsfenster kennt.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_18.jpg}
-
-\newpage
-Der Report beginnt nach dem erneuten Betätigen des Buttons ''Ausführen'' mit der Reporterstellung und liefert folgendes Ergebnis. Die Spaltenbreiten entsprechen den im Report definierten Feldbreiten. Sie können jederzeit den eigenen Wünschen angepasst werden.\newline
-Bei der Erstellung eines MSQL-Reports analysiert MSQL die Datenbankformate und gibt Feldformate und Feldbreite bereits vor. Diese Werte spiegeln Erfahrungswerte wieder, liefern aber in den meisten Fällen keine optimalen Ansichten. Manuelle Arbeit ist hier meistens erforderlich.
-
-\includegraphics[width=185mm, height=121mm]{Bilder/MSQL-Beispiel/MSQL_19.jpg}
-
-Möchte man nun noch wissen was der Report tatsächlich auf der Datenbank gemacht hat, kann man über ein Contextual-Menü, das man per Klick in das Ergebnis angezeigt bekommt, den SQL-Code angezeigt bekommen.
-
-\includegraphics[width=167mm, height=55mm]{Bilder/MSQL-Beispiel/MSQL_20.jpg}
-
-Um die Logik hinter MSQL besser verstehen zu können, hilft auch die Datei ''DatenbankStruktur.txt'' im Ordner Dokumentation. Darin ist der Aufbau der Datenbank dokumentiert. 
-
-Bei Fragen zu MSQL können Sie sich auch gerne an den Entwickler von MoneyControl wenden.
-
-
-
+\subsubsection{Finden \& Auswerten von Währungskursen}
+Hier gibt es ebenso wie bei Wertpapieren und Fonds verschiedene Wege. Zum einen kann man sich bei Yahoo am Vorgehen von Aktien orientieren oder man nutzt die Seiten vom \href{http://www.handelsblatt.com}{\texttt{Handelsblatt}}. Das notwendige OnlineAnbieter-Setup wurde bereits oben beschrieben.
 
 
 \newpage
