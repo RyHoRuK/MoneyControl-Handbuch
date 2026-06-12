@@ -463,11 +463,10 @@ kann.
 \subsubsection{Maximale Anzahl von Onlineverbindungen}
 Um die Kurse der Wertpapier bei einem OnlineAnbieter abfragen 
 zu können, muss man hier festlegen wieviel Internetanfragen 
-man parallel zulassen möchte. Bei ISDN- und Modem-Verbindungen 
-sollte man mal mit einem Wert von 3 Anfangen. Bei DSL-Verbindungen 
+man parallel zulassen möchte. Bei DSL/Glasfaser-Verbindungen 
 kann man Werte bis 30 verwenden. Am Ende bleibt es aber jedem 
 selbst überlassen was seiner Meinung nach der Beste Wert für 
-Ihn ist. Ich persönlich habe mich mit DSL auf einen Wert von 
+Ihn ist. Ich persönlich habe mich mit Glasfaser auf einen Wert von 
 8 festgelegt. Das verspricht eine akzeptable Leistung. Schliesslich 
 darf man nicht vergessen, dass man die komplette Internetseite 
 runterläd und dann verarbeitet. So etwas kann je nach Tageszeit 
@@ -748,34 +747,6 @@ berücksichtigt werden.
 
 Die Währungsdefinition hinter 'letzter Kurs' legt fest in welcher Währung der letzte Kurs abgespeichert wird. Den Währungskurs an sich kann man dann unter der Rubrik ''Währungen'' auswählen, mit Daten versorgen und so eine Umrechnung erreichen.
 
-{\underline {Beispiel}}
-
-%check
-
-\begin{tabular}{l c l}
-\textbf{Comdirekt:} &&\\
-URL&=&http://informer2.comdirect.de/de/default/\_pages/fokus/main.html?sSymbol=\\
-Online Code& =&APC.FSE\\
-Abfragestring& =&http://informer2.comdirect.de/de/default/\_pages/fokus/main.html?sSymbol=APC.FSE\\
-\end{tabular}
-
-\begin{tabular}{l c l}
-\textbf{Yahoo:} &&\\
-URL&=&http://de.finance.yahoo.com/q?s=\\
-Online Code& =&AAPL.F\&d=t\\
-Abfragestring& =&http://de.finance.yahoo.com/q?s=AAPL.F\&d=t\\
-\end{tabular}
-
-Auf der Yahoo-Seite hat mal leider mit einigen Problemen zu kämpfen. 
-Bei Werten in Euro wird vor dem Kurs eine Grafik eingefügt. 
-Somit muss fuer diese Werte als TrennerEins ''border=0\texttt{>}'' 
-und TrennerZwei ''\texttt{<}/b\texttt{>}'' verwendet werden. Für US-Werte 
-in Dollar muss als TrennerEins ''\$'' und als TrennerZwei \texttt{<}/b\texttt{>} 
-verwendet werden. Wie man hier sieht, ist die Auswahl der Trenner 
-ein ziemlich kniffliges Unterfangen.
-
-Bei allen OnlineAnbietern muss man darauf achten, dass man keine 
-Frame-Seiten verwendet, denn daraus läßt sich kein Kurs extrahieren.
 
 \subsection{Währungen}
 
