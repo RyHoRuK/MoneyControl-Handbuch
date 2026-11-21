@@ -5,7 +5,7 @@
 %\fancyfoot[EL]{Stand: 19.05.2026}% gerade Seiten, links 
 %\fancyfoot[EC]{MoneyControl@moneycontrol-desktop.de}% gerade Seiten, mitte 
 %\fancyfoot[ER]{Seite \thepage{ }von \pageref{LastPage}}% gerade Seiten, rechts 
-\fancyhead[OC]{\href{http://www.moneycontrol-desktop.de}{MoneyControl 6.0.0}}% ungerade Seiten, mitte 
+\fancyhead[OC]{\href{http://www.moneycontrol-desktop.de}{MoneyControl 6.1.0}}% ungerade Seiten, mitte 
 \fancyfoot[OL]{Stand: \today}% ungerade Seiten, links 
 \fancyfoot[OC]{\href{mailto:MoneyControl@moneycontrol-desktop.de}{MoneyControl@moneycontrol-desktop.de}}% ungerade Seiten, mitte 
 \fancyfoot[OR]{Seite \thepage{ }von \pageref{LastPage}}% ungerade Seiten, rechts 
@@ -362,7 +362,7 @@ einem Datenexport entspricht. Es wird hier empfohlen neben dem Datenbank-Backup 
 \subsubsection{Größe und Position der ''Haupt''-Fenster merken}
 In der Voreinstellungsdatei speichert MoneyControl die Lage und 
 die Größe der ''Haupt''- Fenstern (z.B. Fenster für Buchungen, 
-Depot, Ergebnisse, Analysen, MWSt-Auswertungen, etc) und wenn 
+Depot, Gesamtübersicht, Analysen, etc) und wenn 
 diese Option in den Voreinstellungen aktiviert ist, wird bei 
 jedem Aufruf eines dieser Fenster der zuletzt gespeicherte Platz/Größe 
 des Fensters wieder eingenommen.
@@ -372,15 +372,10 @@ In allen Tabellen und Listen kann eine eigene Schrift und Größe
 ausgewählt werden. Um ein größeren sichtbaren Bereich zu 
 erhalten.
 
-\subsubsection{Mehrspaltige Tabellen/Listen abwechselnd farblich hinterlegen}
-In allen Tabellen und Listen werden die Zeilen in wechselnden 
-Farben dargestellt. Dabei handelt es sich nur um eine leichte 
-Hinterlegung des Textes um die Lesbarkeit zu erhöhen.
-
 \subsubsection{Datenbankname den Hauptfensternamen voranstellen}
-Die Fenster heissen entweder: ''Buchungen, Depot, Ergebnisse, 
+Die Fenster heissen entweder: ''Buchungen, Depot, Gesamtübersicht, 
 Analyse, Basisdaten und Basisdaten Depot'' oder ''Datenbankname: 
-Buchungen, Datenbankname: Depot, Datenbankname: Ergebnisse, Datenbankname: 
+Buchungen, Datenbankname: Depot, Datenbankname: Gesamtübersicht, Datenbankname: 
 Analyse, Datenbankname: Basisdaten und Datenbankname: Basisdaten 
 Depot''.
 
@@ -1556,7 +1551,7 @@ sondern am Blattrand abgeschnitten. über das macOS eigene Druckmenü können di
 
 \section{Sonstige Funktionalitäten}
 \begin{compactitem} 
-\item Das Programm basiert auf einer Datenbank von Valentina und bietet 
+\item Das Programm basiert auf einer SQLite-Datenbank und bietet 
 die Möglichkeit alle Datenbankbestandteile in eine Textdatei 
 zu exportieren und auch wieder zu importieren. Beim Import aus 
 einer Textdatei werden alle Datenbankeinträge zuerst gelöscht 
@@ -1570,7 +1565,7 @@ bis 922.337.203.685.477,5807 unterstützt. Da es sich bei MoneyControl
 um eine Anwendung für Privatpersonen handelt sollten diese 
 Werteumfänge ausreichen.
 \item Stück/Nennwert bei Depotbewegungen werden als Integer verarbeitet und mit 4 Stellen nach dem Komma. Das entspricht Werten von -922.337.203.685.477,5808 bis 922.337.203.685.477,5807.
-\item Bei den Fenstern ''Buchungen'', ''Depot'', ''Ergebnisse'', ''Analyse'' 
+\item Bei den Fenstern ''Buchungen'', ''Depot'', ''Gesamtübersicht'', ''Analyse'' 
 und ''MSQL Result'' finden oft auch Berechnungen im Hintergrund 
 statt. Sobald Arbeiten im Hintergrund stattfinden wird dies entweder 
 durch Fortschrittsbalken oder drehende Pfeile angezeigt. Man 
@@ -1581,8 +1576,9 @@ nicht schließen oder das Programm beenden. Ein Versuch eines
 der beiden Dinge zu tun, wird mit einem Warnton und der Nichtbefolgung 
 des Befehls angezeigt.
 \item In der Datei ''Voreinstellungen'' werden die Voreinstellungen 
-gespeichert, die Größe und die Position des Fensters ''Buchungen'', ''Analyse'', ''Ergebnisse'', ''FastKurse'', ''MwSt'' und ''Depot'' und die zuletzt geöffnete Datenbank.
+gespeichert, die Größe und die Position des Fensters ''Buchungen'', ''Analyse'', ''Gesamtübersicht'', ''FastKurse'' und ''Depot'' und die zuletzt geöffnete Datenbank.
 \item Wurde die BackUp-Funktionalität aktiviert, dann legt das Programm automatisch einen neuen Unterordner ''Support/BackUp'' an und speichert dort die BackUp-Dateien ab.
+\item Beim Programmstart legt MoneyControl den Unterordner ''Support/Handbuch'' an und legt dort dieses Handbuch (MoneyControl.pdf) und die Versionshistorie (history.txt) ab. Ist die Fassung im Programm neuer, wird die vorhandene Datei ersetzt.
 \item Bei der einfachen Depotverwaltung muss folgendes beachtet 
 werden. Bei Käufen und Verkäufen die einen Vorzeichenwechsel 
 im Bestand eines Wertpapieres hervorrufen, ist darauf zu achten, 
@@ -1602,7 +1598,7 @@ hat.
 auch die Gebühren, was dazu führt, dass ein WP-Kauf immer 
 einen realisierten Verlust mit sich bringt, da die Gebühren 
 sofort in die realisierte P\&L einfliessen.
-\item Alle Basisdaten (Konten, Kategorien, KategorieGruppen, Dauerauftrage, Konto\-Arten, Konto\-Gruppen,  MWSt etc) können mit der Maus in Ihrer Reihenfolge neu oder per Contextual Menü wieder alphabetisch sortiert werden.
+\item Alle Basisdaten (Konten, Kategorien, KategorieGruppen, Dauerauftrage, Konto\-Arten, Konto\-Gruppen etc) können mit der Maus in Ihrer Reihenfolge neu oder per Contextual Menü wieder alphabetisch sortiert werden.
 \end{compactitem} 
 
 
