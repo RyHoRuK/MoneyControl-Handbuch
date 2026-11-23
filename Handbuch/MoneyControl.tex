@@ -70,13 +70,13 @@ MoneyControl wird als Disk-Image (DMG) ausgeliefert, das nur das Programm MoneyC
 
 In beiden Fällen entstehen dort die Ordner ''Daten'' (Ihre Datenbanken) und ''Support'' (u.a. Backups, Protokolle, MSQL-Reports und dieses Handbuch). Mehr dazu im Kapitel \ref{sec:ordner} ''Ordner und Dateien''.
 
-\subsection{Erste Schritte}
+\subsection{Erste Schritte}\label{sec:erste-schritte}
 
 \begin{enumerate}
 	\item Neue Datenbank anlegen
 	\begin{compactitem}
 		\item[-] Wählen Sie im Menü ''Ablage - Neue Datenbank...''.
-		\item[-] Geben Sie einen Namen ein. Die Datenbank wird immer im Ordner ''Daten'' abgelegt.
+		\item[-] Geben Sie einen Namen ein. Die Datenbank wird immer im Ordner ''Daten'' abgelegt, die Endung \texttt{.mcdb} ergänzt MoneyControl selbst. Erlaubt sind nur die Buchstaben A--Z und a--z, die Ziffern 0--9 sowie ''-'' und ''\_'' (keine Leerzeichen, keine Umlaute), höchstens 64 Zeichen. So lässt sich die Datei problemlos auf andere Rechner und Systeme kopieren.
 		\item[-] Wählen Sie ''Mit DefaultSetup'' (empfohlen) für eine Grundausstattung mit Konten, Kategorien, Währungen und Online-Anbietern oder ''Leere Datenbank''.
 		\item[-] Legen Sie anschließend die Basiswährung fest.
 	\end{compactitem}
@@ -1446,7 +1446,7 @@ wurden. Die Statistik öffnen Sie über das Menü ''Extras - Statistik'' (''Befe
 	]{Bilder/Sonstiges/Statistik.png}
 \end{center}
 
-Auf der linken Seite stehen die Kennzahlen, z.B. die Anzahl der Konten, Kategorien, Daueraufträge und Buchungen (aktiv und gelöscht), der Zeitraum der Buchungen sowie Programm-, SQLite- und Datenbankversion. Auf der rechten Seite zeigt der Baum ''Ungenutzte Datenbankbestandteile'' je Bereich (Konten, Kontoarten, Kontogruppen, Kategorien, Kategoriegruppen, Währungen, Wertpapiere, Wertpapierarten, Online-Anbieter und Depots) die Einträge, die nirgends verwendet werden. Werden in einem anderen Fenster Daten geändert, rechnet die Statistik automatisch neu.
+Auf der linken Seite stehen die Kennzahlen, z.B. die Anzahl der Konten, Kategorien, Daueraufträge und Buchungen (aktiv und gelöscht), der Zeitraum der Buchungen sowie Programm-, SQLite- und Datenbankversion und die verwendete Datenbank-Bibliothek mit ihrem Lizenztext (Knopf ''Lizenzinformationen''). Auf der rechten Seite zeigt der Baum ''Ungenutzte Datenbankbestandteile'' je Bereich (Konten, Kontoarten, Kontogruppen, Kategorien, Kategoriegruppen, Währungen, Wertpapiere, Wertpapierarten, Online-Anbieter und Depots) die Einträge, die nirgends verwendet werden. Werden in einem anderen Fenster Daten geändert, rechnet die Statistik automatisch neu.
 
 \newpage
 \subsection{MoneyControl bereinigen}
@@ -1761,7 +1761,7 @@ In MoneyControl können Tabellen über das Menü ''Ablage - Drucken...'' (''Befe
 
 Zeigt ein Fenster mehrere Tabellen, z.B. die Gesamtübersicht oder das Depotfenster, fragt MoneyControl in einem kleinen Dialog, welche Tabelle gedruckt bzw. exportiert werden soll.
 
-Im Analysefenster wird gedruckt, was gerade angezeigt wird: bei der tabellarischen Darstellung die Tabelle, bei der graphischen die Grafik. Bei Grafiken wird genau der sichtbare Ausschnitt (auch nach einem Zoom) mit Titel und Legende gedruckt, ausgeblendete Linien bleiben ausgeblendet. Bei mehr als 20 sichtbaren Linien steht die Legende auf einer eigenen zweiten Seite. Grafiken können nicht als Textdatei exportiert werden.
+Im Analysefenster wird gedruckt, was gerade angezeigt wird: bei der tabellarischen Darstellung die Tabelle, bei der graphischen die Grafik. Bei Grafiken wird genau der sichtbare Ausschnitt (auch nach einem Zoom) mit Titel und Legende gedruckt, ausgeblendete Linien bleiben ausgeblendet. Bei mehr als 20 sichtbaren Linien steht die Legende auf einer eigenen zweiten Seite, beide Seiten tragen dann unten rechts die Seitenzahl. Grafiken können nicht als Textdatei exportiert werden.
 
 Die Tabellen werden mit den Inhalten ausgedruckt, die in den Fenstern angezeigt werden, und sollten deshalb vor dem Ausdruck in der Vorschau angeschaut werden, ob sie den gewünschten Ansprüchen genügen.
 
@@ -1777,7 +1777,6 @@ MoneyControl legt alle seine Dateien in einem Arbeitsordner ab. Wo dieser liegt,
 	\item[-] Liegt MoneyControl im Ordner ''Programme'', ist der Arbeitsordner ''Dokumente/MoneyControl''. Im Finder erreichen Sie ihn z.B. über das Menü ''Gehe zu - Gehe zum Ordner...'' mit der Eingabe:\\ \texttt{\textasciitilde/Documents/MoneyControl}
 	\item[-] Liegt MoneyControl in einem anderen Ordner (z.B. auf einem USB-Stick), ist der Arbeitsordner der Ordner, in dem auch das Programm liegt.
 \end{compactitem}
-% HANDBUCH-TODO: Menüpunkt "Arbeitsordner im Finder öffnen" ist noch nicht umgesetzt (siehe TODO.md im Swift-Projekt). Bis dahin diesen Satz nicht ausliefern bzw. an die Umsetzung anpassen.
 Am einfachsten öffnen Sie den Arbeitsordner über das Menü ''Hilfe - Arbeitsordner im Finder öffnen''.
 
 Bei jedem Start prüft MoneyControl die Ordnerstruktur und legt fehlende Ordner an.
@@ -1803,7 +1802,7 @@ Bei jedem Start prüft MoneyControl die Ordnerstruktur und legt fehlende Ordner 
 \subsection{Die Ordner im Einzelnen}
 
 \subsubsection{Daten}
-Hier liegen Ihre Datenbanken mit der Endung \texttt{.mcdb}. Neue Datenbanken werden immer hier angelegt, und über ''Ablage - Datenbank öffnen...'' können nur Datenbanken aus diesem Ordner geöffnet werden. Solange eine Datenbank geöffnet ist, legt SQLite daneben zwei weitere Dateien mit den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} an. Sie gehören zur Datenbank und verschwinden in der Regel beim Schließen wieder.
+Hier liegen Ihre Datenbanken mit der Endung \texttt{.mcdb}. Neue Datenbanken werden immer hier angelegt, und über ''Ablage - Datenbank öffnen...'' können nur Datenbanken aus diesem Ordner geöffnet werden. Beide Dialoge haben den Knopf ''Pfad öffnen'', der den Ordner ''Daten'' im Finder öffnet -- so können Sie z.B. ein Backup oder eine Kopie direkt dorthin kopieren und anschließend öffnen. Für neue Datenbanken gelten die Namensregeln aus Abschnitt \ref{sec:erste-schritte} Erste Schritte; vorhandene Datenbanken mit anderen Namen lassen sich weiterhin öffnen. Solange eine Datenbank geöffnet ist, legt SQLite daneben zwei weitere Dateien mit den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} an. Sie gehören zur Datenbank und verschwinden in der Regel beim Schließen wieder.
 
 \subsubsection{Support}
 Hier liegen alle übrigen Dateien von MoneyControl, die Sie im normalen Betrieb nicht benötigen.
@@ -1882,8 +1881,7 @@ Bei Fehlern oder Problemen hilft Ihnen der Entwickler gerne weiter (siehe Kapite
 	\item Notieren Sie, was passiert ist: Was haben Sie zuletzt getan, in welchem Fenster, und wie lautet eine eventuelle Fehlermeldung? Ein Screenshot der Meldung hilft oft weiter.
 	\item Lässt sich der Fehler wiederholen, schalten Sie in den Voreinstellungen den ''Debug-Modus'' ein (Reiter ''Ansicht'', Gruppe ''Diagnose'') und lösen den Fehler noch einmal aus. MoneyControl schreibt dann ausführlichere Protokolle.
 	\item Führen Sie ''Extras - Datenbank prüfen'' aus. Dabei entsteht ein Prüfbericht.
-	% HANDBUCH-TODO: Menüpunkt "Hilfe - Supportpaket erstellen..." ist noch nicht umgesetzt (siehe TODO.md im Swift-Projekt). Bis dahin diesen Schritt nicht ausliefern bzw. an die Umsetzung anpassen.
-	\item Am einfachsten erstellen Sie über das Menü ''Hilfe - Supportpaket erstellen...'' ein Supportpaket. MoneyControl packt dabei alle für die Fehlersuche wichtigen Dateien (Absturzberichte, Protokolle, Prüfberichte und Voreinstellungen) in eine ZIP-Datei auf dem Schreibtisch, die Sie dem Entwickler schicken können. Ihre Datenbank wird dabei nicht mit eingepackt.
+	\item Am einfachsten erstellen Sie über das Menü ''Hilfe - Supportpaket erstellen...'' ein Supportpaket. MoneyControl packt dabei alle für die Fehlersuche wichtigen Dateien (Absturzberichte, Protokolle, Prüfberichte und Voreinstellungen) in eine ZIP-Datei auf dem Schreibtisch, die Sie dem Entwickler schicken können. Über ''Im Finder zeigen'' in der abschließenden Meldung finden Sie die Datei direkt. Ihre Datenbank wird dabei nicht mit eingepackt.
 
 	Hat das erneute Auslösen des Fehlers MoneyControl zum Absturz gebracht oder lässt sich das Menü aus einem anderen Grund nicht mehr erreichen, funktioniert dieser Weg nicht. Dann schicken Sie die Dateien einzeln, wie im nächsten Schritt beschrieben.
 	\item Ohne Supportpaket schicken Sie dem Entwickler folgende Dateien aus dem Ordner ''Support'':
@@ -1898,7 +1896,7 @@ Bei Fehlern oder Problemen hilft Ihnen der Entwickler gerne weiter (siehe Kapite
 \end{enumerate}
 
 \subsubsection{Hinweise zum Datenschutz}
-Im Debug-Modus enthalten die Protokolle auch die Datenbankbefehle mit Ihren Buchungsdaten, z.B. Beträge, Kommentare und Kontonamen. Schauen Sie sich die Dateien bei Bedarf vor dem Versenden an. Die Datenbank selbst schicken Sie bitte nur nach Absprache mit dem Entwickler.
+Ist der Debug-Modus eingeschaltet, enthalten die Protokolle zusätzlich alle Buchungen, die in dieser Zeit angelegt oder geändert wurden (auch durch Daueraufträge), sowie Such- und Filterwerte. Prüfberichte, z.B. der Analysen, können außerdem einzelne Buchungen und Summen enthalten. Schauen Sie sich die Dateien bei Bedarf vor dem Versenden an. Die Datenbank selbst schicken Sie bitte nur nach Absprache mit dem Entwickler.
 
 \subsection{Wenn MoneyControl nicht mehr startet}
 Lässt sich MoneyControl nicht mehr starten oder stürzt es beim Start ab, sind die Menüs nicht erreichbar. Die wichtigen Dateien liegen aber trotzdem im Ordner ''Support'' (siehe oben) und können im Finder kopiert werden:
@@ -1921,7 +1919,7 @@ Ein Supportpaket über das Menü ist in diesem Fall nicht möglich. Schicken Sie
 \item Die meisten Berechnungen sind so schnell, dass man von ihnen nichts bemerkt. Dauert eine Berechnung oder Abfrage länger, z.B. bei den Analysen, der Kontenverfolgung oder der Online-Abfrage von Kursen, wird dies durch eine kleine drehende Anzeige kenntlich gemacht.
 \item In der Datei ''Voreinstellungen.mcjson'' im Ordner ''Support'' werden die Voreinstellungen, die zuletzt geöffnete Datenbank sowie Größe und Position der Hauptfenster (z.B. Buchungen, Depot, Analysen, Gesamtübersicht) gespeichert. Ob die Fenster an ihrer gespeicherten Position geöffnet werden, legt die Voreinstellung ''Größe und Position der Haupt-Fenster merken'' fest.
 \item MoneyControl prüft bei jedem Start seine Ordnerstruktur und legt fehlende Ordner an. Welche Ordner es gibt, was sie enthalten und wann ältere Dateien automatisch entfernt werden, ist im Kapitel \ref{sec:ordner} ''Ordner und Dateien'' beschrieben.
-\item Datenbanken werden immer aus dem Ordner ''Daten'' geöffnet: ''Ablage - Datenbank öffnen...'' zeigt nur die Datenbanken in diesem Ordner. Soll eine andere Datenbank, z.B. ein Backup, geöffnet werden, kopieren Sie diese zuerst im Finder in den Ordner ''Daten''.
+\item Datenbanken werden immer aus dem Ordner ''Daten'' geöffnet: ''Ablage - Datenbank öffnen...'' zeigt nur die Datenbanken in diesem Ordner. Soll eine andere Datenbank, z.B. ein Backup, geöffnet werden, kopieren Sie diese zuerst im Finder in den Ordner ''Daten''. Der Knopf ''Pfad öffnen'' im Dialog öffnet diesen Ordner im Finder.
 \item Ein Doppelklick auf eine MoneyControl-Datei im Finder (Datenbank ''.mcdb'', Voreinstellungen ''.mcjson'' oder MSQL-Report ''.msqljson'') startet MoneyControl bzw. holt es nach vorne, öffnet die Datei aber nicht. Ein Hinweis erklärt, wo man die jeweilige Datei stattdessen findet bzw. öffnet.
 \item Sollte MoneyControl einmal abstürzen, wird im Ordner ''Support/CrashReports'' eine Textdatei mit Informationen zum Absturz abgelegt. Diese Datei hilft dem Entwickler bei der Fehlersuche.
 \item Bei der einfachen Depotverwaltung muss folgendes beachtet 
@@ -2156,6 +2154,6 @@ Sie dürfen MoneyControl auf jedem Ihrer Computer installieren und benutzen.
 und sein Quellcode unterliegen dem deutschen Urheberrecht. Jegliche 
 Verletzung wird strafrechtlich verfolgt.
 
-\textbf{MoneyControl}\textsuperscript{\textregistered} wurde mit Swift entwickelt und verwendet eine SQLite\textsuperscript{\textregistered} Datenbank. Für den Zugriff auf die Datenbank wird die Bibliothek GRDB.swift von Gwendal Roué verwendet, die unter der MIT-Lizenz steht.
+\textbf{MoneyControl}\textsuperscript{\textregistered} wurde mit Swift entwickelt und verwendet eine SQLite\textsuperscript{\textregistered} Datenbank. Für den Zugriff auf die Datenbank wird die Bibliothek GRDB.swift von Gwendal Roué verwendet, die unter der MIT-Lizenz steht. Den vollständigen Lizenztext zeigt das Fenster ''Statistik'' über den Knopf ''Lizenzinformationen'' bei den Systeminformationen.
 
 \end{document} 
