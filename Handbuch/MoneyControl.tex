@@ -389,6 +389,9 @@ werden. Das Backup besteht immer aus einer einzigen SQLite-Datei, während die A
 Zusätzlich zur Kopie der Arbeitsdatei, die eine fertige Datenbank ist, kann das Backup auch als Textdatei erstellt werden, was 
 einem Datenexport entspricht. In einer Textdatei lässt sich leichter mal etwas suchen und lesen, als ein SQLite-Datenbanktool zu bemühen um die Inhalte der SQLite-Datenbank zu analysieren. Die Textdatei dient nur zum Nachlesen: Wiederhergestellt wird immer aus der Datenbank-Sicherung, ein Import der Textdatei ist nicht möglich.
 
+\paragraph{Backups aufheben}
+Legt fest, wie viele Tage die Backups im Ordner ''Support/BackUp'' aufgehoben werden. Ältere Backups löscht MoneyControl beim Programmstart automatisch. Vorgegeben sind 180 Tage. Erlaubt sind 0 (Backups werden nie gelöscht) oder mindestens 30 Tage; so kann ein Tippfehler nicht versehentlich fast alle Backups löschen. Wer ''nie löschen'' wählt, sollte den Ordner von Zeit zu Zeit selbst aufräumen.
+
 \subsubsection{Darstellung}
 
 \paragraph{Zeichensatz für Tabellen/Listen}
@@ -1811,7 +1814,7 @@ Hier liegen alle übrigen Dateien von MoneyControl, die Sie im normalen Betrieb 
 Enthält Ihre Voreinstellungen, die zuletzt geöffnete Datenbank, die Fensterpositionen sowie Ihre Registrierung.
 
 \paragraph{BackUp}
-Die Backups, die MoneyControl automatisch (siehe Voreinstellung ''Backupdatei der Arbeitsdatei erstellen'') oder mit ''Befehl-S'' erstellt. Der Dateiname beginnt mit Datum und Uhrzeit, gefolgt vom Namen der Datenbank, z.B. \texttt{20261122\_183000\_meineDatenbank.mcdb}. Ist ''Backup als Textdatei erstellen'' eingeschaltet, liegt daneben zusätzlich eine Textfassung. Backups werden 180 Tage aufbewahrt und danach automatisch gelöscht.
+Die Backups, die MoneyControl automatisch (siehe Voreinstellung ''Backupdatei der Arbeitsdatei erstellen'') oder mit ''Befehl-S'' erstellt. Der Dateiname beginnt mit Datum und Uhrzeit, gefolgt vom Namen der Datenbank, z.B. \texttt{20261122\_183000\_meineDatenbank.mcdb}. Ist ''Backup als Textdatei erstellen'' eingeschaltet, liegt daneben zusätzlich eine Textfassung. Backups werden 180 Tage aufbewahrt und danach automatisch gelöscht; die Dauer lässt sich in den Voreinstellungen unter ''Backups aufheben'' ändern.
 
 \paragraph{Handbuch}
 Dieses Handbuch (\texttt{MoneyControl.pdf}) und die Versionshistorie (\texttt{history.txt}). Beide werden beim ersten Start und bei einem Update aus dem Programm hierher kopiert.
@@ -1835,7 +1838,7 @@ Damit sich die Ordner nicht unbegrenzt füllen, entfernt MoneyControl bei jedem 
 \hline
 \textbf{Ordner} & \textbf{Aufbewahrung}\\
 \hline
-Support/BackUp & 180 Tage\\
+Support/BackUp & 180 Tage (einstellbar)\\
 \hline
 Support/Logs & 30 Tage\\
 \hline
@@ -1846,7 +1849,7 @@ Support/CrashReports & 30 Tage\\
 \end{tabular}
 
 \vspace{3mm}
-Die Ordner ''Daten'', ''Handbuch'' und ''MSQL'' werden nie aufgeräumt. Die Aufbewahrungszeiten sind fest vorgegeben. Wenn Sie ein Backup länger aufheben möchten, kopieren Sie es an einen anderen Ort. In Ausnahmefällen kann der Entwickler Ihnen erklären, wie sich die Zeiten ändern lassen.
+Die Ordner ''Daten'', ''Handbuch'' und ''MSQL'' werden nie aufgeräumt. Wie lange Backups aufgehoben werden, legen Sie in den Voreinstellungen unter ''Backups aufheben'' fest (0 = nie löschen, sonst mindestens 30 Tage). Die übrigen Aufbewahrungszeiten sind fest vorgegeben; in Ausnahmefällen kann der Entwickler Ihnen erklären, wie sie sich ändern lassen. Ein einzelnes Backup, das Sie dauerhaft behalten möchten, kopieren Sie am besten an einen anderen Ort.
 
 \subsection{Was Sie selbst tun dürfen und was nicht}
 \begin{compactitem}
