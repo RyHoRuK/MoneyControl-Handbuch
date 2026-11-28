@@ -25,7 +25,6 @@
 \vspace*{15mm}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MC_registriert.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.8\textheight,
@@ -66,7 +65,14 @@ MoneyControl wird als Disk-Image (DMG) ausgeliefert, das nur das Programm MoneyC
 	\item[-] \textbf{In einem beliebigen anderen Ordner} (z.B. auf einem USB-Stick): MoneyControl legt seine Arbeitsdateien im selben Ordner an, in dem auch das Programm liegt.
 \end{compactitem}
 
-% SCREENSHOT-NEU: Abfrage beim ersten Start (Arbeitsordner anlegen)
+\begin{center}
+	\includegraphics[
+	width=0.45\textwidth,
+	keepaspectratio
+	]{Bilder/Sonstiges/ErsterStart.png}
+\end{center}
+
+Im Bild ist ein Teil des Pfades unkenntlich gemacht. An dieser Stelle steht bei Ihnen Ihr eigener Benutzername, bei den meisten Macs lautet der Pfad z.B. \texttt{/Users/\{Benutzername\}/Documents/MoneyControl}.
 
 In beiden Fällen entstehen dort die Ordner ''Daten'' (Ihre Datenbanken) und ''Support'' (u.a. Backups, Protokolle, MSQL-Reports und dieses Handbuch). Mehr dazu im Kapitel \ref{sec:ordner} ''Ordner und Dateien''.
 
@@ -75,12 +81,11 @@ In beiden Fällen entstehen dort die Ordner ''Daten'' (Ihre Datenbanken) und ''S
 \begin{enumerate}
 	\item Neue Datenbank anlegen
 	\begin{compactitem}
-		\item[-] Wählen Sie im Menü ''Ablage - Neue Datenbank...''.
-		\item[-] Geben Sie einen Namen ein. Die Datenbank wird immer im Ordner ''Daten'' abgelegt, die Endung \texttt{.mcdb} ergänzt MoneyControl selbst. Erlaubt sind nur die Buchstaben A--Z und a--z, die Ziffern 0--9 sowie ''-'' und ''\_'' (keine Leerzeichen, keine Umlaute), höchstens 64 Zeichen. So lässt sich die Datei problemlos auf andere Rechner und Systeme kopieren.
-		\item[-] Wählen Sie ''Mit DefaultSetup'' (empfohlen) für eine Grundausstattung mit Konten, Kategorien, Währungen und Online-Anbietern oder ''Leere Datenbank''.
-		\item[-] Legen Sie anschließend die Basiswährung fest.
+		\item[-] Wählen Sie im Menü ''Ablage - Neue Datenbank...'' (''Befehl-N'') und geben Sie einen Namen ein.
+		\item[-] Wählen Sie ''Mit DefaultSetup'' (empfohlen) oder ''Leere Datenbank'' und legen Sie anschließend die Basiswährung fest.
+		\item[-] Eine vorhandene Datenbank öffnen Sie über ''Ablage - Datenbank öffnen...'' (''Befehl-O'').
+		\item[-] Einzelheiten, z.B. welche Namen erlaubt sind, stehen im Kapitel \ref{sec:datenbanken} ''Datenbanken anlegen und öffnen''.
 	\end{compactitem}
-	% SCREENSHOT-NEU: Dialog Neue Datenbank
 	
 	\item Grundeinstellungen prüfen
 	\begin{compactitem}
@@ -303,6 +308,7 @@ Dies führt zu folgenden Buchungen:
 Bei komplexeren Finanzierungen empfiehlt es sich, die Auswirkungen einzelner Buchungen auf spätere Auswertungen und Analysen sorgfältig zu prüfen. Unterschiedliche Buchungsvarianten können zu unterschiedlichen Analyseergebnissen führen, obwohl die Kontostände selbst korrekt dargestellt werden.
 
 
+\newpage
 \subsection{Analysen und Auswertungen}
 
 Alle erfassten Buchungen können später mit den Analyse- und Auswertungsfunktionen von MoneyControl ausgewertet werden.
@@ -322,13 +328,74 @@ Je strukturierter Konten und Kategorien aufgebaut werden, desto aussagekräftige
 
 
 \newpage
-\section{Allgemeine Daten}
+\section{Datenbanken anlegen und öffnen}\label{sec:datenbanken}
+Alle Daten von MoneyControl stehen in einer Datenbank, einer Datei mit der Endung \texttt{.mcdb}. Sie können mehrere Datenbanken haben, z.B. eine für den Haushalt und eine zum Ausprobieren, es ist aber immer nur eine geöffnet. Alle Datenbanken liegen im Ordner ''Daten'' (siehe Kapitel \ref{sec:ordner} ''Ordner und Dateien'').
+
+\subsection{Neue Datenbank anlegen}
+Eine neue Datenbank legen Sie über das Menü ''Ablage - Neue Datenbank...'' (''Befehl-N'') an.
+
+\begin{center}
+	\includegraphics[
+	width=0.7\textwidth,
+	keepaspectratio
+	]{Bilder/Sonstiges/NeueDatenbank.png}
+\end{center}
+
+\begin{compactitem}
+	\item[-] \textbf{Name:} Die Datenbank wird immer im Ordner ''Daten'' abgelegt, die Endung \texttt{.mcdb} ergänzt MoneyControl selbst. Erlaubt sind nur die Buchstaben A--Z und a--z, die Ziffern 0--9 sowie ''-'' und ''\_'' (keine Leerzeichen, keine Umlaute), höchstens 64 Zeichen. So lässt sich die Datei problemlos auf andere Rechner und Systeme kopieren. Gibt es im Ordner ''Daten'' bereits eine Datenbank mit diesem Namen, weist MoneyControl darauf hin. Groß- und Kleinschreibung werden dabei nicht unterschieden, ''MeineDatenbank'' und ''meinedatenbank'' gelten als derselbe Name.
+	\item[-] \textbf{Mit DefaultSetup} (empfohlen): Die Datenbank erhält eine Grundausstattung mit Konten, Kategorien, Kategoriegruppen, Währungen und Online-Anbietern, die Sie anschließend anpassen können.
+	\item[-] \textbf{Leere Datenbank:} Es werden nur die Systemeinträge angelegt, alles andere richten Sie selbst ein.
+\end{compactitem}
+
+Anschließend legen Sie die Basiswährung fest. Sie kann später nicht mehr geändert werden. Die neue Datenbank wird danach sofort geöffnet. Wie es weitergeht, beschreibt das Kapitel \ref{sec:allgemeine-daten} ''Allgemeine Daten''.
+
+\newpage
+\subsection{Datenbank öffnen}
+Eine vorhandene Datenbank öffnen Sie über das Menü ''Ablage - Datenbank öffnen...'' (''Befehl-O'').
+
+\begin{center}
+	\includegraphics[
+	width=0.7\textwidth,
+	keepaspectratio
+	]{Bilder/Sonstiges/DatenbankOeffnen.png}
+\end{center}
+
+Der Dialog zeigt alle Datenbanken im Ordner ''Daten'' mit dem Zeitpunkt der letzten Änderung und der Dateigröße. Die zuletzt geänderte Datenbank steht oben. Wählen Sie eine Datenbank aus und klicken Sie auf ''Öffnen''. Datenbanken aus anderen Ordnern lassen sich hier nicht auswählen. Die Namensregeln gelten nur für neue Datenbanken, vorhandene Datenbanken mit anderen Namen lassen sich weiterhin öffnen.
+
+Beim Öffnen einer anderen Datenbank schließt MoneyControl zuerst alle Fenster der bisherigen Datenbank. Gibt es in einem Fenster noch ungespeicherte Änderungen, z.B. einen geänderten MSQL-Report, wird nachgefragt. Bricht man dort ab, bleibt die bisherige Datenbank geöffnet. Nach dem Öffnen werden fällige Daueraufträge ausgeführt. Wählt man die Datenbank aus, die bereits geöffnet ist, passiert nichts.
+
+Ein Doppelklick auf eine \texttt{.mcdb}-Datei im Finder öffnet die Datenbank nicht. MoneyControl weist dann darauf hin, dass Datenbanken über ''Ablage - Datenbank öffnen...'' geöffnet werden.
+
+\subsection{Backup, Kopie oder Datenbank von einem anderen Rechner öffnen}\label{sec:backup-oeffnen}
+Soll eine Datenbank geöffnet werden, die nicht im Ordner ''Daten'' liegt, z.B. ein Backup aus dem Ordner ''Support/BackUp'' oder eine Datenbank von einem anderen Rechner, gehen Sie so vor:
+\begin{enumerate}
+	\item Öffnen Sie den Dialog ''Datenbank öffnen'' und klicken Sie auf ''Pfad öffnen''. Der Ordner ''Daten'' wird im Finder geöffnet.
+	\item Kopieren Sie die gewünschte Datei in den Ordner ''Daten''.
+	\item Schließen Sie den Dialog mit ''Abbrechen'' und öffnen Sie ihn erneut. Die Liste wird nur beim Öffnen des Dialogs eingelesen. Jetzt steht die Kopie in der Liste und kann geöffnet werden.
+\end{enumerate}
+
+Benennen Sie Datenbanken im Ordner ''Daten'' nicht um und verschieben oder löschen Sie sie nicht, während MoneyControl läuft.
+
+\subsection{Wichtig: Die Dateien .mcdb-shm und .mcdb-wal}\label{sec:shm-wal}
+Solange eine Datenbank geöffnet ist, legt SQLite neben der \texttt{.mcdb}-Datei zwei weitere Dateien mit dem gleichen Namen und den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} an. In der \texttt{.mcdb-wal}-Datei können Änderungen stehen, die noch nicht in die \texttt{.mcdb}-Datei übernommen wurden. Die drei Dateien gehören deshalb zusammen. In der Regel verschwinden die beiden Zusatzdateien beim Schließen der Datenbank wieder, sie können aber auch liegen bleiben, z.B. nach einem Absturz.
+
+\begin{compactitem}
+	\item[-] Löschen Sie die Dateien \texttt{.mcdb-shm} und \texttt{.mcdb-wal} niemals von Hand. Dabei können Buchungen verloren gehen oder die Datenbank beschädigt werden.
+	\item[-] Wenn Sie eine Datenbank aus dem Ordner ''Daten'' kopieren, z.B. auf einen anderen Rechner, beenden Sie vorher MoneyControl und kopieren Sie immer alle vorhandenen Dateien mit diesem Namen gemeinsam.
+	\item[-] Einfacher und sicherer ist es, eine Datei aus dem Ordner ''Support/BackUp'' zu nehmen. Ein Backup besteht immer aus einer einzigen, vollständigen Datei und braucht die beiden Zusatzdateien nicht.
+	\item[-] Stellen Sie eine Datenbank aus einer Sicherung wieder her, z.B. mit Time Machine, dann stellen Sie alle vorhandenen Dateien dieser Datenbank gemeinsam und vom gleichen Sicherungszeitpunkt wieder her. Beenden Sie MoneyControl vorher. Stellt man nur die \texttt{.mcdb}-Datei wieder her und es liegen noch Zusatzdateien eines anderen Zeitpunkts daneben, kann die Datenbank beschädigt werden.
+\end{compactitem}
+
+\subsection{Datenbank beim Programmstart öffnen}
+Ist in den Voreinstellungen ''Letzte geöffnete Datei beim nächsten Programmstart automatisch öffnen'' eingeschaltet, öffnet MoneyControl beim Start die zuletzt verwendete Datenbank. Wird sie nicht gefunden oder lässt sie sich nicht öffnen, meldet MoneyControl dies. Sie wählen dann über ''Befehl-N'' oder ''Befehl-O'' eine Datenbank aus.
+
+\newpage
+\section{Allgemeine Daten}\label{sec:allgemeine-daten}
 Bitte nehmen Sie als erstes die Eingaben für Ihre allgemeinen 
 Daten vor. Die finden Sie unter dem Menüpunkt Basisdaten -\texttt{>} 
 Allgemeines.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/AllgemeineDaten.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -355,10 +422,9 @@ müssen. Das Fenster finden Sie unter dem Menüpunkt ''MoneyControl''
 \subsection{Ansicht}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/VoreinstellungenAnsicht.png
 	\includegraphics[
 	width=\textwidth,
-	height=0.7\textheight,
+	height=0.68\textheight,
 	keepaspectratio
 	]{Bilder/Sonstiges/VoreinstellungenAnsicht.png}
 \end{center}
@@ -451,10 +517,9 @@ Im Debug-Modus schreibt MoneyControl zusätzliche Einträge in das Protokoll (Or
 \subsection{Funktionen}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/VoreinstellungenFunktionen.png
 	\includegraphics[
 	width=\textwidth,
-	height=0.7\textheight,
+	height=0.68\textheight,
 	keepaspectratio
 	]{Bilder/Sonstiges/VoreinstellungenFunktionen.png}
 \end{center}
@@ -542,13 +607,13 @@ MoneyControl hat eine Kontoleiste, in der Eigenkonten und Depots als Icon mit de
 
 \vspace{5mm}
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/Buttonleiste.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
 	]{Bilder/Sonstiges/Buttonleiste.png}
 \end{center}
+Die Kontoleiste ist hier aus Platzgründen in zwei Teilen dargestellt. Am Bildschirm ist sie eine durchgehende Leiste.
 \vspace{5mm}
 
 Zuerst werden die Konten und dann mit einem kurzen Abstand die Depots in der Kontoleiste dargestellt. Ob ein Konto bzw. Depot in der Kontoleiste erscheint, legen Sie mit der Option ''Icon in Kontoleiste anzeigen'' fest. Die Reihenfolge entspricht der Reihenfolge in den Konfigurationsfenstern (siehe ''Basisdaten - Buchungen'' und ''Basisdaten - Depot'').
@@ -608,7 +673,6 @@ Wie sich der Button ''Löschen'' in den einzelnen Registern verhält, ist im Kap
 \subsection{Konten}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Konten.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -650,10 +714,9 @@ Mit der Auswahl ''Icon in Kontoleiste anzeigen'' kann man festlegen,
 ob das Konto mit dem Icon in der Kontoleiste angezeigt wird. Wird ein Konto zum Eigenkonto gemacht, wird diese Auswahl automatisch mit angehakt, beim Wechsel zum Fremdkonto entsprechend entfernt.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/Icons.png (zu groß/unscharf, kleiner einbinden)
 	\includegraphics[
-	width=\textwidth,
-	height=0.7\textheight,
+	width=0.3\textwidth,
+	height=0.5\textheight,
 	keepaspectratio
 	]{Bilder/Sonstiges/Icons.png}
 \end{center}
@@ -664,7 +727,6 @@ Bei den Konten ''Abgleich'' und ''Sonstiges'' können Name, Eigenkonto und Konto
 \subsection{Kategorie-Gruppen}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/KategorieGruppen.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -678,7 +740,6 @@ Die Kategoriegruppe ''Sonstiges'' kann weder geändert noch gelöscht werden.
 \subsection{Kategorien}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Kategorien.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -703,7 +764,6 @@ Bei den Kategorien ''Sonstiges'', ''WP-Kauf'' und ''WP-Verkauf'' können nur ''B
 \subsection{Daueraufträge}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Dauerauftraege.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -719,7 +779,6 @@ Fällige Daueraufträge werden bei jedem Öffnen der Datenbank ausgeführt. Ob j
 \subsection{Kontoarten}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/KontoArten.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -729,13 +788,21 @@ Fällige Daueraufträge werden bei jedem Öffnen der Datenbank ausgeführt. Ob j
 
 Das Bild zeigt mögliche KontoArten, die selbsterklärend sind.
 
+\newpage
 \subsubsection{Systemeintrag}
 Die Kontoart ''Fremdkonto'' kann weder geändert noch gelöscht werden, da die Systemkonten ''Abgleich'' und ''Sonstiges'' daran hängen.
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/Buchungen/KontoArten_Fremdkonto.png}
+\end{center}
 
 \subsection{Kontogruppen}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/KontoGruppen.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -751,7 +818,6 @@ Die Kontogruppen ''Sonstiges'' und ''Altkonten'' können weder geändert noch ge
 \subsection{Buchungsmakros}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Buchungsmakros.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -775,7 +841,6 @@ Wie sich der Button ''Löschen'' in den einzelnen Registern verhält, ist im Kap
 \subsection{Depotkonten}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/DepotKonten.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -794,7 +859,6 @@ Kontoleiste angezeigt wird.
 \subsection{Wertpapiere}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/Wertpapiere.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -825,7 +889,6 @@ Die Währungsdefinition hinter 'letzter Kurs' legt fest in welcher Währung der 
 \subsection{Währungen}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/Waehrungen.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -838,7 +901,6 @@ Unter Währungen können alle Währungen mit Wechselkurs zur Basiswährung von M
 \subsection{Wertpapierarten}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/WertpapierArten.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -851,7 +913,6 @@ Hier kann man verschiedene Wertpapiergattungen anlegen.
 \subsection{Online-Anbieter}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/OnlineAnbieter.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -896,7 +957,6 @@ kann man unter ''Anbieter Testen'' einfach einen ''Online Code'' eingeben und au
 Button ''Test'' drücken.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/OnlineAnbieter2.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -915,7 +975,6 @@ nicht ausreichen, so steht auch noch der Button ''html-Code''
 zur Verfügung. Damit gelangt man zu nachfolgender Seite.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/HtmlCode.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -953,7 +1012,6 @@ Hier können Sie die Buchungsdaten eingeben. Zuerst müssen Sie ein ''Konto'' (n
 Angaben in der Liste darunter. Natürlich können Sie auch Änderungen und Löschungen vornehmen, indem Sie die gewünschte Buchung auswählen und dann den entsprechenden Button klicken. Neben dem Konto wird der aktuelle Kontostand angezeigt. Ob dabei auch Buchungen in der Zukunft berücksichtigt werden, legt die Voreinstellung ''Buchungen nur incl. heute berücksichtigen'' fest.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Buchungen.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1004,8 +1062,9 @@ Ein Rechtsklick auf eine freie Stelle im Bereich der Eingabefelder (nicht in der
 
 \subsection{Abgleich}
 
+Wird ein Buchungssatz ausgewählt, dann wird nicht nur der Button ''Löschen'' aktiviert, sondern auch der Button ''Abgleich'' hinter dem Datum.
+
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Buchungen_02.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1013,10 +1072,10 @@ Ein Rechtsklick auf eine freie Stelle im Bereich der Eingabefelder (nicht in der
 	]{Bilder/Buchungen/Buchungen_02.png}
 \end{center}
 
-Wird ein Buchungssatz ausgewählt, dann wird nicht nur der Button ''Löschen'' aktiviert, sondern auch der Button ''Abgleich'' hinter dem Datum. Wird nun dieser Button gedrückt, dann erscheint folgendes Fenster.
+\newpage
+Wird nun der Button ''Abgleich'' gedrückt, dann erscheint folgendes Fenster.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Buchungen_03.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1026,10 +1085,10 @@ Wird ein Buchungssatz ausgewählt, dann wird nicht nur der Button ''Löschen'' a
 
 Gibt man nun einen gewünschten Kontostand ein, dann ermittelt MoneyControl einen ''Korrekturbuchungssatz'' und fügt diesen automatisch ein. Als Gegenkonto wird das Konto ''Abgleich'' verwendet und als Kategorie ''Sonstiges''. Die Korrekturbuchung erhält das Datum der ausgewählten Buchung und den Kommentar ''Korrekturbuchung''. Der gewünschte Kontostand darf auch negativ sein, z.B. bei Kreditkarten oder überzogenen Konten. Es ist darauf zu achten, dass bei der Verwendung dieser Funktionalität der letzte Buchungssatz eines Tages ausgewählt wird, da MoneyControl die Buchungssätze nach den Kriterien Datum, Gegenkonto und Kategorie sortiert ausgibt.
 
+\newpage
 Das Ergebnis ist dann in folgendem Bild zu sehen.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/Buchungen_04.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1056,7 +1115,6 @@ durchgeführt. Über das Kontextmenü ''Buchung anzeigen'' in der Liste ''Käufe
 Um die Depotfunktionalität nutzen zu können, müssen mindestens ein Depotkonto und ein Wertpapier angelegt sein. Fehlt eines davon, weist MoneyControl beim Aufruf darauf hin und öffnet statt der Depotverwaltung das Fenster ''Basisdaten - Depot'' mit dem passenden Register.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/Depot.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1106,10 +1164,9 @@ Entweder aus dem Fenster ''Depot'' heraus oder über das Menü
 ''Aktuelle Kurse Schnelleingabe'' aufgerufen werden.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/AktuelleKurse.png
 	\includegraphics[
 	width=\textwidth,
-	height=0.7\textheight,
+	height=0.55\textheight,
 	keepaspectratio
 	]{Bilder/Depot/AktuelleKurse.png}
 \end{center}
@@ -1154,8 +1211,9 @@ wieder aktiviert.
 
 Buchungen und Depotbewegungen werden beim Löschen im Buchungsfenster oder Depotfenster nicht einfach aus der Datenbank entfernt (gelöscht) sondern nur als gelöscht markiert. Im Menüpunkt ''Arbeitsumgebung - Gelöschte Datensätze'' kann man sich diese so markierten Daten wieder anzeigen lassen. Das Fenster hat zwei Register: ''Kontobuchungen'' und ''Depotbewegungen''.
 
+Im Register ''Kontobuchungen'' werden die gelöschten Buchungen angezeigt.
+
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/GeloeschtBuchungen.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1163,10 +1221,10 @@ Buchungen und Depotbewegungen werden beim Löschen im Buchungsfenster oder Depot
 	]{Bilder/Buchungen/GeloeschtBuchungen.png}
 \end{center}
 
+\newpage
 Mit einem Rechtsklick auf eine Zeile öffnet sich ein Kontextmenü. Mit ''Datensatz wieder aktivieren'' erscheint der Datensatz wieder im normalen Buchungs- bzw. Depotfenster, mit ''Datensatz endgültig löschen'' wird er nach einer Rückfrage endgültig aus der Datenbank entfernt.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Buchungen/GeloeschtBuchungen2.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1174,10 +1232,10 @@ Mit einem Rechtsklick auf eine Zeile öffnet sich ein Kontextmenü. Mit ''Datens
 	]{Bilder/Buchungen/GeloeschtBuchungen2.png}
 \end{center}
 
-Alle Buchungen, die zu einer Depotbewegung gehören, werden NICHT unter den Kontobuchungen angezeigt. Wird jedoch die Depotbewegung wieder aktiviert, dann wird auch der Buchungssatz auf dem dazugehörigen Konto wieder aktiviert. Vergleichbar verhält es sich mit der Löschung: Wird eine Depotbewegung endgültig gelöscht, dann wird auch die Kontobuchung hierzu endgültig gelöscht.
+\newpage
+Im Register ''Depotbewegungen'' werden die gelöschten Depotbewegungen angezeigt. Alle Buchungen, die zu einer Depotbewegung gehören, werden NICHT unter den Kontobuchungen angezeigt. Wird jedoch die Depotbewegung wieder aktiviert, dann wird auch der Buchungssatz auf dem dazugehörigen Konto wieder aktiviert. Vergleichbar verhält es sich mit der Löschung: Wird eine Depotbewegung endgültig gelöscht, dann wird auch die Kontobuchung hierzu endgültig gelöscht.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Depot/GeloeschtDepot.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1198,7 +1256,6 @@ stellen.
 Die Gesamtübersicht öffnen Sie über das Menü ''Extras - Gesamtübersicht'' (''Befehl-E'').
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/Gesamtuebersicht.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1273,7 +1330,13 @@ Der Durchschnitt wird nur aus den Monaten gebildet, in denen die Kategorie einen
 
 Eine negative Abweichung (rot) ist ungünstig für den Kontostand, eine positive (blau) günstig. Die ungünstigsten Abweichungen stehen jeweils oben. Beim laufenden Monat wird nichts hochgerechnet: Es werden nur Ausgaben angezeigt, die schon jetzt ungünstig vom Durchschnitt abweichen.
 
-% SCREENSHOT-NEU: Analyse Auffälligkeiten (Tabelle)
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseAuffaelligkeiten.png}
+\end{center}
 
 \paragraph{Kategorie-Verfolgung}
 Die Analyse ''Kategorie-Verfolgung'' steht nur als graphische Analyse zur Verfügung. Hierbei kann man sich eine Kategorie auswählen und bekommt die Werte dieser Kategorie im Jahresverlauf dargestellt. Dabei wird für jedes Jahr eine andere Farbe verwendet. Angezeigt werden die Monate Januar bis Dezember und man kann graphisch vergleichen wie die Werte der gewählten Kategorie in den einzelnen Jahren je Monat waren.
@@ -1324,9 +1387,9 @@ MoneyControl berücksichtigt dabei auch alle Daueraufträge, die noch nicht verb
 Diese Analysemöglichkeit steht nur in der tabellarischen Form zur Verfügung.
 
 \subsubsection{Tabellarisch}
+Das Beispiel zeigt die Analyse ''Ausgaben zu Einkünften'' in der tabellarischen Darstellung.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/AnalyseTabelle.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1336,10 +1399,11 @@ Diese Analysemöglichkeit steht nur in der tabellarischen Form zur Verfügung.
 
 Die Tabellen lassen sich mit einem Klick auf einen Spaltenkopf nach dieser Spalte sortieren. Die Summenzeile bleibt dabei immer unten. Bei den Analysen ''Auffälligkeiten'' und ''Kontenverfolgung'' bleiben die Abschnitte (Ausgaben/Einkünfte bzw. Kontogruppen) beim Sortieren erhalten, sortiert wird innerhalb der Abschnitte. Die Tabellen können gedruckt (''Befehl-P'') und über ''Ablage - Tabelle exportieren...'' als Textdatei ausgegeben werden.
 
+\newpage
 \subsubsection{Graphisch}
 \paragraph{Balkengrafik}
+Das Beispiel zeigt die Analyse ''Monats-Entwicklung'' für die Kategorie ''Nahrungsmittel''. Passen nicht alle Perioden in die Fensterbreite, erscheint unter der X-Achse ein Scrollbalken.
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/AnalyseGraphisch.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1347,9 +1411,10 @@ Die Tabellen lassen sich mit einem Klick auf einen Spaltenkopf nach dieser Spalt
 	]{Bilder/AnalyseErgebnisse/AnalyseGraphisch.png}
 \end{center}
 
+\newpage
 \paragraph{Verlaufschart}
+Das Beispiel zeigt die Analyse ''Ausgaben pro Monat'', eingeschränkt auf die Kategoriegruppe ''Leben''. Rechts neben der Grafik steht die Legende mit den Buttons ''Alle'' und ''Keine''.
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/AnalyseGraphischChart1.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1357,14 +1422,34 @@ Die Tabellen lassen sich mit einem Klick auf einen Spaltenkopf nach dieser Spalt
 	]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart1.png}
 \end{center}
 
+\newpage
 \paragraph{Vergleichschart}
+Das Beispiel zeigt die Analyse ''Kategorie-Verfolgung'' für die Kategorie ''Nahrungsmittel''. Jedes Jahr wird als eigene Linie über die Monate Januar bis Dezember dargestellt.
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/AnalyseGraphischChart2.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
 	]{Bilder/AnalyseErgebnisse/AnalyseGraphischChart2.png}
+\end{center}
+
+\paragraph{Seitenleiste und Legende ausblenden}
+Mit den Buttons ''Legende'' und ''Einstellungen'' in der Kopfzeile lassen sich Legende und Seitenleiste ausblenden. Die Grafik nutzt dann die frei werdende Fläche. Das ist vor allem bei Grafiken mit vielen Perioden oder Linien hilfreich. Das erste Bild zeigt die Kategorie-Verfolgung ohne Legende, das zweite zusätzlich ohne Seitenleiste.
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseGraphischOhneLegende.png}
+\end{center}
+
+\begin{center}
+	\includegraphics[
+	width=\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseGraphischOhneSeitenleiste.png}
 \end{center}
 
 \paragraph{Bedienung der Grafiken}
@@ -1375,6 +1460,16 @@ Die Tabellen lassen sich mit einem Klick auf einen Spaltenkopf nach dieser Spalt
 	\item[-] \textbf{Scrollen:} Passen nicht alle Perioden in die Breite des Fensters, erscheint unter der X-Achse ein Scrollbalken.
 	\item[-] \textbf{Drucken:} Mit ''Befehl-P'' wird die Grafik so gedruckt, wie sie gerade angezeigt wird (siehe Kapitel \ref{sec:druck} ''Druckfunktionen'').
 \end{compactitem}
+
+Das folgende Bild zeigt das Fadenkreuz mit Infobox in der Kategorie-Verfolgung. Angezeigt werden der Monat, der Wert der Linie an dieser Stelle und unter ''Zeiger (Y)'' der Wert, auf den die Maus gerade zeigt.
+
+\begin{center}
+	\includegraphics[
+	width=0.85\textwidth,
+	height=0.7\textheight,
+	keepaspectratio
+	]{Bilder/AnalyseErgebnisse/AnalyseFadenkreuz.png}
+\end{center}
 
 \subsubsection{Anmerkungen}
 Zu den Analysen sind noch Anmerkung zu machen. Beim Testen 
@@ -1415,10 +1510,9 @@ Bei den Analysen zu den Kategoriegruppen wird eine Kategoriegruppe zu einer Einn
 Die Kategorie-Auswertung öffnen Sie über das Menü ''Extras - Kategorie-Auswertung'' (''Umschalt-Befehl-E'') oder mit einem Rechtsklick auf eine Kategorie in der Gesamtübersicht (''Buchungen zur Kategorie zeigen ...''). Im zweiten Fall ist die Kategorie bereits ausgewählt und die Auswertung wird sofort mit dem gespeicherten Zeitraum berechnet. So zeigen Gesamtübersicht und Kategorie-Auswertung dieselben Zahlen.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/AnalyseErgebnisse/Nahrungsmittel.png
 	\includegraphics[
 	width=\textwidth,
-	height=0.7\textheight,
+	height=0.48\textheight,
 	keepaspectratio
 	]{Bilder/AnalyseErgebnisse/Nahrungsmittel.png}
 \end{center}
@@ -1441,7 +1535,6 @@ welche Konten, Kategorien etc. zwar angelegt, aber noch nie benutzt
 wurden. Die Statistik öffnen Sie über das Menü ''Extras - Statistik'' (''Befehl-I'').
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/Statistik.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1455,7 +1548,6 @@ Auf der linken Seite stehen die Kennzahlen, z.B. die Anzahl der Konten, Kategori
 \subsection{MoneyControl bereinigen}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Sonstiges/DBCleaner.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1476,7 +1568,7 @@ Wann können solche Buchungen vorkommen:
 \item[-]Ein Konto wurde von Eigenkonto auf Fremdkonto umgestellt (z.B. ein ausgezahlter Bausparvertrag)
 \end{compactitem}
 
-Für jeden der beiden Fälle zeigt das Fenster eine Liste der betroffenen Buchungen mit Datum, Herkunftskonto, Zielkonto, Kategorie, Betrag und Kommentar. So lässt sich vor dem Löschen prüfen, ob es sich wirklich um fehlerhafte Buchungen handelt oder nur um die Folge eines geänderten Kontotyps.
+Für jeden der beiden Fälle zeigt das Fenster eine Liste der betroffenen Buchungen mit Datum, Herkunftskonto, Zielkonto, Kategorie, Betrag und Kommentar. So lässt sich vor dem Löschen prüfen, ob es sich wirklich um fehlerhafte Buchungen handelt oder nur um die Folge eines geänderten Kontotyps. Darauf weist auch der Hinweis unter der zweiten Liste hin.
 
 \begin{compactitem}  
 \item[-] Mit einem Doppelklick auf eine Buchung wird diese im Buchungsfenster geöffnet und kann dort korrigiert werden. Das ist nur möglich, wenn ein Eigenkonto beteiligt ist. Buchungen zwischen zwei Fremdkonten erscheinen in keinem Buchungsfenster.
@@ -1501,7 +1593,7 @@ Im Menü ''Extras'' stehen drei Wartungsfunktionen zur Verfügung:
 Im normalen Betrieb sind diese Funktionen nicht nötig.
 
 \subsection{Datenbank aus einem Backup wiederherstellen}
-Die Backups, die MoneyControl automatisch oder mit ''Befehl-S'' erstellt, liegen im Ordner ''Support/BackUp''. Jedes Backup ist eine vollständige Datenbank. Um ein Backup zu verwenden, kopieren Sie die gewünschte Backup-Datei im Finder in den Ordner ''Daten'' und öffnen sie über das Menü ''Ablage - Datenbank öffnen...''. Ein Import von Textdateien ist nicht mehr möglich.
+Die Backups, die MoneyControl automatisch oder mit ''Befehl-S'' erstellt, liegen im Ordner ''Support/BackUp''. Jedes Backup ist eine vollständige Datenbank in einer einzigen Datei. Wie Sie ein Backup öffnen, ist im Abschnitt \ref{sec:backup-oeffnen} beschrieben. Ein Import von Textdateien ist nicht mehr möglich.
 
 \newpage
 \subsection{Exportfunktionen}
@@ -1531,7 +1623,6 @@ Die Reports werden als Dateien mit der Endung ''.msqljson'' im Ordner ''Support/
 Im Reiter Allgemein können Reports, die bereits angelegt sind, über das Popup ''Vorhandene Reports'' ausgewählt und geladen werden.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_01.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1539,10 +1630,10 @@ Im Reiter Allgemein können Reports, die bereits angelegt sind, über das Popup 
 	]{Bilder/MSQL/MSQL_01.png}
 \end{center}
 
+\newpage
 Ist ein Report geladen, dann sieht es z.B. wie folgt aus.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_02.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1575,7 +1666,6 @@ Der Bericht von ''Report prüfen'' wird mit Datum und Uhrzeit im Namen im Ordner
 \subsection{Spalten}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_03.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1592,12 +1682,11 @@ Vermutlich ist es am Einfachsten, wenn man einen der mitgelieferten Reports läd
 
 Neben den einfachen Auswahlmöglichkeiten kann man in MSQL auch verschiedene Berechnungen einbinden.
 
-So gibt es ein CalcDate und ein CalcField.
+So gibt es ein CalcDate und ein CalcField. Beide werden über die Buttons ''CalcDate...'' und ''CalcField...'' unter der Liste ''Reportspalten'' aufgerufen.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_03a.png
 	\includegraphics[
-	width=\textwidth,
+	width=0.5\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
 	]{Bilder/MSQL/MSQL_03a.png}
@@ -1618,12 +1707,11 @@ Im CalcDate kann man mit Datumsfeldern folgende Berechnungen anstellen. Ein +X k
 	\item[-]Jahr von Datum
 \end{compactitem}
 
-Mit ''CalcField'' hat man ein noch etwas mächtigeres Tool. Man kann beliebige Zahlenfelder aus der Liste ''Reportspalten'' miteinander kombinieren (Tabellenfelder sind erkennbar an den [Klammern]), kann beliebig Klammern setzen und alle einfachen Rechenoperatoren über die Tastatur eingeben. Rechenspalten können auch auf anderen Rechenspalten aufbauen. Wird die Formel einer Rechenspalte geändert, werden alle davon abhängigen Rechenspalten, Filter und Aggregationen automatisch angepasst.
+Mit ''CalcField'' hat man ein noch etwas mächtigeres Tool. Man kann beliebige Zahlenfelder aus der Liste ''Reportspalten'' miteinander kombinieren (Tabellenfelder sind erkennbar an den [Klammern]), kann beliebig Klammern setzen und alle einfachen Rechenoperatoren über die Tastatur eingeben. Felder lassen sich auch über das Popup ''Verfügbare Felder'' und den Button ''Feld einfügen'' an der Cursorposition in die Formel übernehmen. Rechenspalten können auch auf anderen Rechenspalten aufbauen. Wird die Formel einer Rechenspalte geändert, werden alle davon abhängigen Rechenspalten, Filter und Aggregationen automatisch angepasst.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_03b.png
 	\includegraphics[
-	width=\textwidth,
+	width=0.5\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
 	]{Bilder/MSQL/MSQL_03b.png}
@@ -1634,7 +1722,6 @@ Bei ''CalcField'' muss man aber bedenken, dass die in der Datenbank gespeicherte
 \subsection{Filter}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_04.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1650,7 +1737,6 @@ Datensätze, die in einer verknüpften Tabelle keinen passenden Eintrag haben (z
 
 \subsection{Sortierung}
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_05.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1662,7 +1748,6 @@ Im Reiter Sortierung gilt das Selbe wie im Reiter Filter. Es gibt eine Liste mit
 
 \subsection{Gruppierung}
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_06.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1679,7 +1764,6 @@ Die Gruppierung wird nur aktiv, wenn man ''Report gruppieren'' auswählt, und es
 \subsection{Parameter}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_07.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1692,7 +1776,6 @@ Diese Seite wird dynamisch zusammengebaut und zeigt alle zur Laufzeit festzulege
 \subsection{Ergebnis}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_09.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1711,7 +1794,6 @@ Im Reiter Ergebnis wird das Reportergebnis in Listform angezeigt. Mit ''Erneut a
 \subsection{SQL}
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/MSQL/MSQL_08.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
@@ -1805,7 +1887,7 @@ Bei jedem Start prüft MoneyControl die Ordnerstruktur und legt fehlende Ordner 
 \subsection{Die Ordner im Einzelnen}
 
 \subsubsection{Daten}
-Hier liegen Ihre Datenbanken mit der Endung \texttt{.mcdb}. Neue Datenbanken werden immer hier angelegt, und über ''Ablage - Datenbank öffnen...'' können nur Datenbanken aus diesem Ordner geöffnet werden. Beide Dialoge haben den Knopf ''Pfad öffnen'', der den Ordner ''Daten'' im Finder öffnet -- so können Sie z.B. ein Backup oder eine Kopie direkt dorthin kopieren und anschließend öffnen. Für neue Datenbanken gelten die Namensregeln aus Abschnitt \ref{sec:erste-schritte} Erste Schritte; vorhandene Datenbanken mit anderen Namen lassen sich weiterhin öffnen. Solange eine Datenbank geöffnet ist, legt SQLite daneben zwei weitere Dateien mit den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} an. Sie gehören zur Datenbank und verschwinden in der Regel beim Schließen wieder.
+Hier liegen Ihre Datenbanken mit der Endung \texttt{.mcdb}. Neue Datenbanken werden immer hier angelegt, und über ''Ablage - Datenbank öffnen...'' können nur Datenbanken aus diesem Ordner geöffnet werden. Neben einer Datenbank können die Dateien \texttt{.mcdb-shm} und \texttt{.mcdb-wal} liegen. Sie gehören zur Datenbank und dürfen nicht gelöscht werden (siehe Abschnitt \ref{sec:shm-wal}). Wie Sie Datenbanken anlegen, öffnen und kopieren, beschreibt das Kapitel \ref{sec:datenbanken} ''Datenbanken anlegen und öffnen''.
 
 \subsubsection{Support}
 Hier liegen alle übrigen Dateien von MoneyControl, die Sie im normalen Betrieb nicht benötigen.
@@ -1853,9 +1935,9 @@ Die Ordner ''Daten'', ''Handbuch'' und ''MSQL'' werden nie aufgeräumt. Wie lang
 
 \subsection{Was Sie selbst tun dürfen und was nicht}
 \begin{compactitem}
-	\item[-] Backups oder Datenbanken von einem anderen Rechner dürfen Sie in den Ordner ''Daten'' kopieren und dann über ''Ablage - Datenbank öffnen...'' öffnen.
+	\item[-] Backups oder Datenbanken von einem anderen Rechner dürfen Sie in den Ordner ''Daten'' kopieren und dann öffnen (siehe Abschnitt \ref{sec:backup-oeffnen}).
 	\item[-] Benennen Sie Datenbanken im Ordner ''Daten'' nicht um und verschieben oder löschen Sie sie nicht, während MoneyControl läuft.
-	\item[-] Die Dateien mit den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} dürfen nie einzeln gelöscht, kopiert oder verschoben werden. Kopieren Sie eine Datenbank am besten nur, wenn MoneyControl beendet ist.
+	\item[-] Die Dateien mit den Endungen \texttt{.mcdb-shm} und \texttt{.mcdb-wal} dürfen nie einzeln gelöscht, kopiert oder verschoben werden. Kopieren Sie eine Datenbank am besten nur, wenn MoneyControl beendet ist (siehe Abschnitt \ref{sec:shm-wal}).
 	\item[-] Ändern Sie die Datei ''Voreinstellungen.mcjson'' nicht von Hand. Für alle Einstellungen gibt es das Fenster ''Einstellungen''.
 \end{compactitem}
 
@@ -1922,7 +2004,7 @@ Ein Supportpaket über das Menü ist in diesem Fall nicht möglich. Schicken Sie
 \item Die meisten Berechnungen sind so schnell, dass man von ihnen nichts bemerkt. Dauert eine Berechnung oder Abfrage länger, z.B. bei den Analysen, der Kontenverfolgung oder der Online-Abfrage von Kursen, wird dies durch eine kleine drehende Anzeige kenntlich gemacht.
 \item In der Datei ''Voreinstellungen.mcjson'' im Ordner ''Support'' werden die Voreinstellungen, die zuletzt geöffnete Datenbank sowie Größe und Position der Hauptfenster (z.B. Buchungen, Depot, Analysen, Gesamtübersicht) gespeichert. Ob die Fenster an ihrer gespeicherten Position geöffnet werden, legt die Voreinstellung ''Größe und Position der Haupt-Fenster merken'' fest.
 \item MoneyControl prüft bei jedem Start seine Ordnerstruktur und legt fehlende Ordner an. Welche Ordner es gibt, was sie enthalten und wann ältere Dateien automatisch entfernt werden, ist im Kapitel \ref{sec:ordner} ''Ordner und Dateien'' beschrieben.
-\item Datenbanken werden immer aus dem Ordner ''Daten'' geöffnet: ''Ablage - Datenbank öffnen...'' zeigt nur die Datenbanken in diesem Ordner. Soll eine andere Datenbank, z.B. ein Backup, geöffnet werden, kopieren Sie diese zuerst im Finder in den Ordner ''Daten''. Der Knopf ''Pfad öffnen'' im Dialog öffnet diesen Ordner im Finder.
+\item Datenbanken werden immer aus dem Ordner ''Daten'' geöffnet. Wie Sie ein Backup oder eine andere Datenbank dorthin kopieren und öffnen, ist im Kapitel \ref{sec:datenbanken} ''Datenbanken anlegen und öffnen'' beschrieben. Die Dateien \texttt{.mcdb-shm} und \texttt{.mcdb-wal} neben einer Datenbank dürfen nicht gelöscht werden (siehe Abschnitt \ref{sec:shm-wal}).
 \item Ein Doppelklick auf eine MoneyControl-Datei im Finder (Datenbank ''.mcdb'', Voreinstellungen ''.mcjson'' oder MSQL-Report ''.msqljson'') startet MoneyControl bzw. holt es nach vorne, öffnet die Datei aber nicht. Ein Hinweis erklärt, wo man die jeweilige Datei stattdessen findet bzw. öffnet.
 \item Sollte MoneyControl einmal abstürzen, wird im Ordner ''Support/CrashReports'' eine Textdatei mit Informationen zum Absturz abgelegt. Diese Datei hilft dem Entwickler bei der Fehlersuche.
 \item Bei der einfachen Depotverwaltung muss folgendes beachtet 
@@ -1984,6 +2066,7 @@ Yahoo US & US-Aktien\\
 \vspace{3mm}
 Die Währungen des DefaultSetups sind bereits mit ''WallstreetOnline Währungen'' und dem passenden Online Code verknüpft.
 
+\newpage
 \subsubsection{Den Online Code finden}
 Der Online Code ist der Teil der Internetadresse, den MoneyControl an die URL des Online-Anbieters anhängt. So finden Sie ihn:
 
@@ -1996,26 +2079,25 @@ Der Online Code ist der Teil der Internetadresse, den MoneyControl an die URL de
 Mit dem Button ''Online Code prüfen'' beim Wertpapier bzw. bei der Währung öffnet MoneyControl die zusammengesetzte Adresse im Browser. Erscheint dort die richtige Seite, stimmt der Online Code. Ob der Kurs auch gefunden wird, zeigt anschließend ''Kurse aktualisieren''.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Beispiele/Wertpapiere.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
-	]{Bilder/Beispiele/Wertpapiere.png}
+	]{Bilder/Depot/Wertpapiere.png}
 \end{center}
 
 Auf der Seite für Wertpapiere wird im Feld ''letzter Kurs'' entweder der manuell eingepflegte Kurs angezeigt oder der zuletzt online abgefragte.
 
+\newpage
 \subsubsection{Die wichtigsten Setups im Detail}
 Die folgenden Angaben entsprechen den Online-Anbietern des DefaultSetups (Stand MoneyControl 7.0.0). Sie helfen, wenn Sie ohne DefaultSetup arbeiten oder ein Setup prüfen bzw. reparieren möchten. Die Werte müssen exakt so übernommen werden, wie sie hier in Schreibmaschinenschrift stehen, einschließlich der geraden Anführungszeichen. Da sich die Internetseiten der Anbieter immer wieder ändern, kann ein Setup mit der Zeit nicht mehr funktionieren. Sollten Sie Hilfe benötigen oder ein Setup hier nicht finden, wenden Sie sich bitte an den Entwickler von MoneyControl. Ich gebe gerne Hilfestellung beim Finden des richtigen Setups.
 
 \begin{center}
-	% SCREENSHOT-ERSETZEN: Bilder/Beispiele/OnlineAnbieter.png
 	\includegraphics[
 	width=\textwidth,
 	height=0.7\textheight,
 	keepaspectratio
-	]{Bilder/Beispiele/OnlineAnbieter.png}
+	]{Bilder/Depot/OnlineAnbieter2.png}
 \end{center}
 
 \subsubsection{comdirect Aktien}
@@ -2133,7 +2215,24 @@ von \EUR{20,-} an folgende eMail-Adresse:
 
 Solange MoneyControl nicht registriert ist, weist ein Hinweis beim Start darauf hin. Sie können MoneyControl dann jeweils 10 Minuten lang kostenlos nutzen. Danach erscheint das Fenster ''Über MoneyControl'' mit der Aufforderung zur Registrierung.
 
-Den Registrierungscode geben Sie im Fenster ''Über MoneyControl'' (Menü ''MoneyControl - Über MoneyControl'') über den Button ''Registrierungscode eingeben'' ein. Tragen Sie dort Ihren Namen und den Registrierungscode genau so ein, wie Sie beides erhalten haben. Nach erfolgreicher Registrierung ist MoneyControl ohne Einschränkung nutzbar.
+\begin{center}
+	\includegraphics[
+	width=0.45\textwidth,
+	keepaspectratio
+	]{Bilder/Sonstiges/NichtRegistriert.png}
+\end{center}
+
+
+Den Registrierungscode geben Sie im Fenster ''Über MoneyControl'' (Menü ''MoneyControl - Über MoneyControl'') über den Button ''Registrierungscode eingeben'' ein.
+
+\begin{center}
+	\includegraphics[
+	width=0.85\textwidth,
+	keepaspectratio
+	]{Bilder/Sonstiges/MC_nichtRegistriert.png}
+\end{center}
+
+ Tragen Sie dort Ihren Namen und den Registrierungscode genau so ein, wie Sie beides erhalten haben. Nach erfolgreicher Registrierung ist MoneyControl ohne Einschränkung nutzbar.
 
 \section{Haftung}
 Als Autor und Verfasser von MoneyControl übernehme ich für 
